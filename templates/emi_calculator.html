@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EMI Calculator | Loan Eligibility Checker</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .calculator-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .calculator-title {
+            color: #1555a6;
+            font-weight: 700;
+        }
+
+        .calculator-subtitle {
+            color: #666;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .calculate-btn {
+            background: #1769c2;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .calculate-btn:hover {
+            background: #0d55a5;
+            color: white;
+        }
+
+        .result-card {
+            background: #f4f8ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .result-box i {
+            font-size: 28px;
+            color: #1769c2;
+        }
+
+        .result-box h6 {
+            margin-top: 10px;
+            color: #666;
+        }
+
+        .result-box h3 {
+            color: #1555a6;
+            font-weight: 700;
+        }
+
+    </style>
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="d-flex">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <div class="sidebar">
+
+        <div class="text-center mb-5">
+
+            <h3 class="logo">
+
+                <i class="bi bi-bank2"></i>
+
+                LoanChecker
+
+            </h3>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <i class="bi bi-house-door-fill"></i>
+
+            Dashboard
+
+        </a>
+
+        <a href="{{ url_for('loan_types') }}">
+
+            <i class="bi bi-plus-circle-fill"></i>
+
+            New Loan
+
+        </a>
+
+        <a href="{{ url_for('loan_history') }}">
+
+            <i class="bi bi-clock-history"></i>
+
+            Loan History
+
+        </a>
+
+        <!-- EMI Calculator ACTIVE -->
+
+        <a href="{{ url_for('emi_calculator') }}" class="active">
+
+            <i class="bi bi-calculator-fill"></i>
+
+            EMI Calculator
+
+        </a>
+
+        <a href="#">
+
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+
+            Reports
+
+        </a>
+
+        <a href="#">
+
+            <i class="bi bi-person-circle"></i>
+
+            Profile
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <div class="main-content">
+
+        <!-- HEADER -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <h2>
+                    EMI Calculator
+                </h2>
+
+                <p>
+                    Calculate your estimated monthly loan EMI easily.
+                </p>
+
+            </div>
+
+            <div>
+
+                <button class="btn btn-light me-2">
+
+                    <i class="bi bi-bell-fill"></i>
+
+                </button>
+
+                <button class="btn btn-light me-2">
+
+                    <i class="bi bi-gear-fill"></i>
+
+                </button>
+
+                <a href="{{ url_for('logout') }}"
+                   class="btn btn-danger">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             EMI CALCULATOR
+        ========================== -->
+
+        <div class="calculator-card mt-4">
+
+            <div class="text-center mb-4">
+
+                <i class="bi bi-calculator-fill"
+                   style="font-size: 50px; color:#1769c2;">
+                </i>
+
+                <h2 class="calculator-title mt-3">
+                    EMI Calculator
+                </h2>
+
+                <p class="calculator-subtitle">
+                    Enter your loan details to calculate your monthly EMI.
+                </p>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form id="emiForm">
+
+                <div class="row g-4">
+
+                    <!-- Loan Amount -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Loan Amount
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                ₹
+                            </span>
+
+                            <input type="number"
+                                   id="loanAmount"
+                                   class="form-control"
+                                   placeholder="Enter loan amount"
+                                   min="1"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Interest Rate -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Interest Rate (% per year)
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="number"
+                                   id="interestRate"
+                                   class="form-control"
+                                   placeholder="Example: 8.5"
+                                   min="0.1"
+                                   step="0.1"
+                                   required>
+
+                            <span class="input-group-text">
+                                %
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Tenure -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Loan Tenure (Years)
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="number"
+                                   id="loanTenure"
+                                   class="form-control"
+                                   placeholder="Example: 5"
+                                   min="1"
+                                   max="30"
+                                   required>
+
+                            <span class="input-group-text">
+                                Years
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Calculate Button -->
+
+                <div class="text-center mt-4">
+
+                    <button type="submit"
+                            class="calculate-btn">
+
+                        <i class="bi bi-calculator-fill"></i>
+
+                        Calculate EMI
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- =========================
+                 RESULT
+            ========================== -->
+
+            <div id="resultCard"
+                 class="result-card">
+
+                <h4 class="text-center mb-4"
+                    style="color:#1555a6;">
+
+                    EMI Calculation Result
+
+                </h4>
+
+
+                <div class="row g-3">
+
+                    <!-- Monthly EMI -->
+
+                    <div class="col-md-4">
+
+                        <div class="result-box">
+
+                            <i class="bi bi-calendar-check"></i>
+
+                            <h6>
+                                Monthly EMI
+                            </h6>
+
+                            <h3 id="monthlyEMI">
+                                ₹0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Total Interest -->
+
+                    <div class="col-md-4">
+
+                        <div class="result-box">
+
+                            <i class="bi bi-cash-stack"></i>
+
+                            <h6>
+                                Total Interest
+                            </h6>
+
+                            <h3 id="totalInterest">
+                                ₹0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Total Payment -->
+
+                    <div class="col-md-4">
+
+                        <div class="result-box">
+
+                            <i class="bi bi-wallet2"></i>
+
+                            <h6>
+                                Total Payment
+                            </h6>
+
+                            <h3 id="totalPayment">
+                                ₹0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="text-center mt-5 mb-3">
+
+            <hr>
+
+            <p class="text-muted">
+
+                © 2026 Personalized Loan Eligibility Checker with Bank Recommendation
+
+                <br>
+
+                Developed using Flask • MySQL • HTML • CSS • Bootstrap • JavaScript
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     EMI JAVASCRIPT
+========================== -->
+
+<script>
+
+document.getElementById("emiForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get values
+
+    const loanAmount =
+        parseFloat(document.getElementById("loanAmount").value);
+
+    const interestRate =
+        parseFloat(document.getElementById("interestRate").value);
+
+    const loanTenure =
+        parseInt(document.getElementById("loanTenure").value);
+
+
+    // Convert annual interest rate to monthly
+
+    const monthlyRate =
+        interestRate / 12 / 100;
+
+
+    // Convert years to months
+
+    const months =
+        loanTenure * 12;
+
+
+    // EMI Formula
+
+    let emi;
+
+    if (monthlyRate === 0) {
+
+        emi = loanAmount / months;
+
+    } else {
+
+        emi =
+            (loanAmount *
+            monthlyRate *
+            Math.pow(1 + monthlyRate, months))
+            /
+            (Math.pow(1 + monthlyRate, months) - 1);
+
+    }
+
+
+    // Total payment
+
+    const totalPayment =
+        emi * months;
+
+
+    // Total interest
+
+    const totalInterest =
+        totalPayment - loanAmount;
+
+
+    // Display results
+
+    document.getElementById("monthlyEMI").innerText =
+        "₹" + Math.round(emi).toLocaleString("en-IN");
+
+    document.getElementById("totalInterest").innerText =
+        "₹" + Math.round(totalInterest).toLocaleString("en-IN");
+
+    document.getElementById("totalPayment").innerText =
+        "₹" + Math.round(totalPayment).toLocaleString("en-IN");
+
+
+    // Show result card
+
+    document.getElementById("resultCard").style.display = "block";
+
+});
+
+</script>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>

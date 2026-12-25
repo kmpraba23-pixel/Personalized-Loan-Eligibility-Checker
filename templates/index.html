@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LoanChecker | Personalized Loan Eligibility</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #172033;
+            background: #ffffff;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 76px;
+            background: rgba(255, 255, 255, 0.97) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .navbar-brand {
+            font-size: 1.35rem;
+            color: #1264e8 !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand i {
+            margin-right: 7px;
+        }
+
+        .nav-link {
+            color: #4b5567 !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #1264e8 !important;
+        }
+
+        .login-btn {
+            border: 1.5px solid #1264e8;
+            color: #1264e8;
+            font-weight: 600;
+            padding: 9px 22px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #1264e8;
+            color: white;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #1264e8, #2684ff);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 24px;
+            box-shadow: 0 6px 18px rgba(18, 100, 232, 0.25);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 9px 22px rgba(18, 100, 232, 0.35);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 720px;
+            padding-top: 76px;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(0, 174, 255, 0.18), transparent 28%),
+                radial-gradient(circle at 10% 80%, rgba(0, 116, 255, 0.14), transparent 28%),
+                linear-gradient(135deg, #061b55 0%, #082d87 50%, #063c9d 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            right: -180px;
+            top: 100px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 50%;
+            left: -180px;
+            bottom: -150px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffc928;
+            color: #162033;
+            padding: 9px 17px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: clamp(2.8rem, 5vw, 4.4rem);
+            line-height: 1.08;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #18c7ef;
+        }
+
+        .hero-description {
+            color: rgba(255,255,255,0.84);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 570px;
+            margin-top: 24px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .primary-hero-btn {
+            background: white;
+            color: #1264e8;
+            border: none;
+            font-weight: 700;
+            padding: 13px 25px;
+            transition: 0.3s;
+        }
+
+        .primary-hero-btn:hover {
+            transform: translateY(-3px);
+            color: #1264e8;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .secondary-hero-btn {
+            color: white;
+            border: 1px solid rgba(255,255,255,0.7);
+            font-weight: 600;
+            padding: 12px 25px;
+            margin-left: 10px;
+        }
+
+        .secondary-hero-btn:hover {
+            background: white;
+            color: #1264e8;
+        }
+
+        /* Hero image */
+
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 590px;
+            border-radius: 24px;
+            display: block;
+            margin: auto;
+            box-shadow: 0 25px 55px rgba(0,0,0,0.25);
+            border: 5px solid rgba(255,255,255,0.12);
+        }
+
+        .hero-info-card {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 15px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-info-card i {
+            color: #1264e8;
+            font-size: 1.4rem;
+        }
+
+        .hero-info-card strong {
+            display: block;
+            font-size: 0.9rem;
+            color: #18243a;
+        }
+
+        .hero-info-card small {
+            color: #697386;
+        }
+
+        .info-one {
+            left: 5px;
+            bottom: 25px;
+        }
+
+        .info-two {
+            right: 5px;
+            top: 20px;
+        }
+
+        /* Hero bottom highlights */
+
+        .hero-highlights {
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 25px;
+        }
+
+        .highlight-item {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-item i {
+            color: #18c7ef;
+            font-size: 1.25rem;
+        }
+
+        .highlight-item strong {
+            font-size: 0.82rem;
+            display: block;
+        }
+
+        .highlight-item span {
+            color: rgba(255,255,255,0.62);
+            font-size: 0.68rem;
+        }
+
+        /* ================= SECTION COMMON ================= */
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-label {
+            color: #1264e8;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-weight: 800;
+            color: #172033;
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            color: #6b7280;
+            max-width: 620px;
+            margin: 15px auto 0;
+            line-height: 1.7;
+        }
+
+        /* ================= HOW IT WORKS ================= */
+
+        .how-section {
+            background: #f7faff;
+        }
+
+        .process-wrapper {
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .process-line {
+            position: absolute;
+            top: 38px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: #d9e6ff;
+            z-index: 0;
+        }
+
+        .process-card {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .process-number {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1264e8, #2684ff);
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 800;
+            border: 7px solid #f7faff;
+            box-shadow: 0 7px 20px rgba(18,100,232,0.25);
+        }
+
+        .process-card i {
+            color: #1264e8;
+            font-size: 1.4rem;
+            margin-top: 20px;
+        }
+
+        .process-card h5 {
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .process-card p {
+            color: #70798b;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            max-width: 160px;
+            margin: auto;
+        }
+
+        /* ================= PROJECT HIGHLIGHTS ================= */
+
+        .highlights-section {
+            background: white;
+        }
+
+        .project-card {
+            height: 100%;
+            border: 1px solid #e7edf7;
+            border-radius: 18px;
+            padding: 28px;
+            background: white;
+            transition: 0.3s;
+            box-shadow: 0 7px 25px rgba(25,60,110,0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(25,60,110,0.12);
+            border-color: #cfe0ff;
+        }
+
+        .project-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf2ff;
+            color: #1264e8;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+        }
+
+        .project-card h5 {
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .project-card p {
+            color: #697386;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about-section {
+            background: linear-gradient(135deg, #f7faff, #eef5ff);
+        }
+
+        .about-box {
+            background: white;
+            border-radius: 22px;
+            padding: 45px;
+            box-shadow: 0 12px 40px rgba(22,60,110,0.08);
+        }
+
+        .about-text p {
+            color: #667085;
+            line-height: 1.85;
+            font-size: 0.95rem;
+        }
+
+        .about-image {
+            max-height: 330px;
+            object-fit: contain;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-section {
+            background: #061b55;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section h2 {
+            color: white;
+            font-weight: 800;
+        }
+
+        .contact-section > .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-text {
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: white;
+            margin-top: 18px;
+        }
+
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #18c7ef;
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .contact-form .form-control {
+            border: 1px solid #e0e6ef;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+
+        .contact-form .form-control:focus {
+            border-color: #1264e8;
+            box-shadow: 0 0 0 3px rgba(18,100,232,0.1);
+        }
+
+        .send-btn {
+            background: #1264e8;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 11px 25px;
+        }
+
+        .send-btn:hover {
+            background: #0d53c5;
+            color: white;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            background: #031334;
+            color: white;
+            padding: 45px 0 20px;
+        }
+
+        .footer h4,
+        .footer h5 {
+            font-weight: 700;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.55);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            margin-right: 7px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #1264e8;
+            border-color: #1264e8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            padding-top: 18px;
+            text-align: center;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 991px) {
+
+            .navbar {
+                height: auto;
+                min-height: 70px;
+            }
+
+            .hero {
+                padding-top: 100px;
+                padding-bottom: 60px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-visual {
+                margin-top: 55px;
+            }
+
+            .hero-highlights {
+                margin-bottom: 10px;
+            }
+
+            .process-line {
+                display: none;
+            }
+
+            .process-card {
+                margin-bottom: 35px;
+            }
+
+        }
+
+        @media (max-width: 576px) {
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .hero-info-card {
+                display: none;
+            }
+
+            .secondary-hero-btn {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .hero-highlights .col-6 {
+                margin-bottom: 20px;
+            }
+
+            .about-box {
+                padding: 25px;
+            }
+
+            .section-padding {
+                padding: 65px 0;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="fa-solid fa-building-columns"></i>
+            LoanChecker
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#how">How It Works</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+            <div class="d-flex gap-2">
+                  <a href="{{ url_for('admin_login') }}"
+       class="btn btn-outline-primary rounded-pill px-4">
+        Admin Login
+    </a>
+
+                <a href="/login"
+                   class="btn login-btn rounded-pill">
+
+                    <i class="fa-regular fa-user me-1"></i>
+                    Login
+
+                </a>
+
+                <a href="/register"
+                   class="btn register-btn rounded-pill">
+
+                    Register
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div class="row align-items-center min-vh-100">
+
+            <!-- LEFT -->
+
+            <div class="col-lg-6">
+
+                <div class="hero-badge">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    SMART LOAN ELIGIBILITY CHECKER
+                </div>
+
+                <h1>
+
+                    Check Your Loan
+
+                    <span>Eligibility</span>
+
+                    Instantly
+
+                </h1>
+
+                <p class="hero-description">
+
+                    Get a preliminary assessment of your loan eligibility
+                    with personalized insights on eligibility, risk,
+                    EMI, suitable banks, and required documents.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/register"
+                       class="btn primary-hero-btn rounded-pill">
+
+                        <i class="fa-solid fa-bolt me-2"></i>
+                        Check Eligibility
+
+                    </a>
+
+                    <a href="#how"
+                       class="btn secondary-hero-btn rounded-pill">
+
+                        Learn More
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- Highlights -->
+
+                <div class="hero-highlights">
+
+                    <div class="row g-3">
+
+                        <div class="col-6 col-md-3">
+
+                            <div class="highlight-item">
+
+                                <i class="fa-solid fa-brain"></i>
+
+                                <div>
+                                    <strong>ML-Powered</strong>
+                                    <span>Assessment</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6 col-md-3">
+
+                            <div class="highlight-item">
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                                <div>
+                                    <strong>Secure</strong>
+                                    <span>Your Data</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6 col-md-3">
+
+                            <div class="highlight-item">
+
+                                <i class="fa-solid fa-clock"></i>
+
+                                <div>
+                                    <strong>Quick</strong>
+                                    <span>Assessment</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6 col-md-3">
+
+                            <div class="highlight-item">
+
+                                <i class="fa-solid fa-chart-line"></i>
+
+                                <div>
+                                    <strong>Personalized</strong>
+                                    <span>Insights</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="col-lg-6 hero-visual">
+
+                <img src="{{ url_for('static', filename='images/hero.jpeg') }}"
+                     class="hero-image"
+                     alt="Loan Eligibility Assessment">
+
+                <!-- Floating card 1 -->
+
+                <div class="hero-info-card info-one">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Eligibility Check</strong>
+
+                        <small>Preliminary assessment</small>
+
+                    </div>
+
+                </div>
+
+                <!-- Floating card 2 -->
+
+                <div class="hero-info-card info-two">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <div>
+
+                        <strong>Personalized Insights</strong>
+
+                        <small>Based on your profile</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section id="how" class="section-padding how-section">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <div class="section-label">
+                HOW IT WORKS
+            </div>
+
+            <h2 class="section-title">
+                Simple 5-Step Process
+            </h2>
+
+            <p class="section-description">
+
+                Our system guides the applicant through a simple process
+                from registration to the final eligibility assessment.
+
+            </p>
+
+        </div>
+
+
+        <div class="process-wrapper">
+
+            <div class="process-line"></div>
+
+            <div class="row g-4">
+
+                <!-- Step 1 -->
+
+                <div class="col-lg">
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            01
+                        </div>
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        <h5>Register</h5>
+
+                        <p>
+                            Create your account with basic information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Step 2 -->
+
+                <div class="col-lg">
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            02
+                        </div>
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                        <h5>Login</h5>
+
+                        <p>
+                            Access the loan assessment platform securely.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Step 3 -->
+
+                <div class="col-lg">
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            03
+                        </div>
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                        <h5>Fill Details</h5>
+
+                        <p>
+                            Enter personal, income and loan details.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Step 4 -->
+
+                <div class="col-lg">
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            04
+                        </div>
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        <h5>ML Analysis</h5>
+
+                        <p>
+                            The ML model analyzes the application data.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Step 5 -->
+
+                <div class="col-lg">
+
+                    <div class="process-card">
+
+                        <div class="process-number">
+                            05
+                        </div>
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <h5>Get Result</h5>
+
+                        <p>
+                            View eligibility and personalized insights.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECT HIGHLIGHTS ================= -->
+
+<section class="section-padding highlights-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <div class="section-label">
+                SYSTEM HIGHLIGHTS
+            </div>
+
+            <h2 class="section-title">
+                What Our System Provides
+            </h2>
+
+            <p class="section-description">
+
+                Important assessment features brought together
+                into a single platform.
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <h5>ML Eligibility Prediction</h5>
+
+                    <p>
+                        Uses a Machine Learning model to provide
+                        a preliminary loan eligibility prediction
+                        based on application details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card 2 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h5>Eligibility & Risk Insights</h5>
+
+                    <p>
+                        Provides an eligibility score, estimated
+                        credit score and risk-level information
+                        to help applicants understand their profile.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card 3 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <h5>EMI & Loan Amount</h5>
+
+                    <p>
+                        Calculates estimated EMI and provides a
+                        recommended loan amount based on the
+                        applicant's assessment.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card 4 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+
+                    <h5>Bank Recommendation</h5>
+
+                    <p>
+                        Helps identify suitable banks based on
+                        the applicant profile, loan type and
+                        available bank information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card 5 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+
+                    <h5>Required Documents</h5>
+
+                    <p>
+                        Displays required documents according
+                        to the selected loan type to help
+                        applicants prepare before applying.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card 6 -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+
+                    <h5>Assessment Report</h5>
+
+                    <p>
+                        Generates a structured PDF report containing
+                        the applicant's loan assessment information
+                        for future reference.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="section-padding about-section">
+
+    <div class="container">
+
+        <div class="about-box">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6 about-text">
+
+                    <div class="section-label">
+                        ABOUT OUR PROJECT
+                    </div>
+
+                    <h2 class="section-title mb-4">
+                        Personalized Loan Eligibility Checker
+                    </h2>
+
+                    <p>
+
+                        Personalized Loan Eligibility Checker is a
+                        web-based application developed to simplify
+                        the preliminary loan assessment process.
+
+                    </p>
+
+                    <p>
+
+                        The system collects the applicant's personal,
+                        employment, income, financial and loan-related
+                        details and uses Machine Learning to provide
+                        a preliminary eligibility prediction.
+
+                    </p>
+
+                    <p>
+
+                        It also provides personalized insights such as
+                        eligibility score, estimated credit score,
+                        risk level, recommended loan amount, EMI,
+                        suitable banks and required documents.
+
+                    </p>
+
+                    <a href="/register"
+                       class="btn register-btn rounded-pill px-4 mt-2">
+
+                        Try Loan Assessment
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-lg-6 text-center">
+
+                    <img src="{{ url_for('static', filename='images/Why-us.png') }}"
+                         class="img-fluid about-image"
+                         alt="LoanChecker Project">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<div class="container pt-4">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+</div>
+
+<section id="contact" class="section-padding contact-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <!-- Contact information -->
+
+            <div class="col-lg-6">
+
+                <div class="section-label text-info">
+                    CONTACT US
+                </div>
+
+                <h2>
+                    Have Questions?
+                </h2>
+
+                <p class="contact-text mt-3">
+
+                    We're here to help you understand the
+                    preliminary loan assessment process.
+
+                </p>
+
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <span>
+                        support@loanchecker.com
+                    </span>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <span>
+                        +91 9876543210
+                    </span>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>
+                        Tenkasi, Tamil Nadu
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact form -->
+
+            <div class="col-lg-6">
+
+                <div class="contact-form">
+
+                    <h5 class="fw-bold mb-4">
+                        Send Us a Message
+                    </h5>
+
+                          <form method="POST" action="{{ url_for('submit_contact') }}">
+
+                        <input type="text"
+                               class="form-control mb-3"
+                               name="name"
+                               placeholder="Your Name"
+                               required>
+
+                        <input type="email"
+                               class="form-control mb-3"
+                               name="email"
+                               placeholder="Email Address"
+                               required>
+
+                        <textarea class="form-control mb-3"
+                                  name="message"
+                                  rows="4"
+                                  placeholder="Your Message"
+                                  required></textarea>
+
+                           <button type="submit"
+                                class="btn send-btn rounded-pill">
+
+                            Send Message
+                            <i class="fa-solid fa-paper-plane ms-2"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Brand -->
+
+            <div class="col-lg-5">
+
+                <h4>
+
+                    <i class="fa-solid fa-building-columns me-2"></i>
+                    LoanChecker
+
+                </h4>
+
+                <p class="mt-3">
+
+                    Personalized Loan Eligibility Checker &
+                    Bank Recommendation System.
+
+                </p>
+
+                <p>
+                    Preliminary assessment made simple,
+                    informative and personalized.
+
+                </p>
+
+            </div>
+
+
+            <!-- Quick links -->
+
+            <div class="col-lg-3">
+
+                <h5>
+                    Quick Links
+                </h5>
+
+                <ul class="footer-links mt-3">
+
+                    <li>
+                        <a href="#">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#how">How It Works</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Social -->
+
+            <div class="col-lg-4">
+
+                <h5>
+                    Follow Us
+                </h5>
+
+                <div class="mt-3">
+
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p class="mb-0">
+
+                © 2026 LoanChecker. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= BOOTSTRAP JS ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- Your existing JavaScript -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

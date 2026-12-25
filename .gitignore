@@ -1,0 +1,8 @@
+﻿config.py
+bank.py
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+.vscode/

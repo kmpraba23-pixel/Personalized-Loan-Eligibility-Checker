@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Loan History | Loan Eligibility Checker</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<div class="d-flex">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <div class="sidebar">
+
+        <div class="text-center mb-5">
+
+            <h3 class="logo">
+
+                <i class="bi bi-bank2"></i>
+
+                LoanChecker
+
+            </h3>
+
+        </div>
+
+
+        <!-- Dashboard -->
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <i class="bi bi-house-door-fill"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <!-- New Loan -->
+
+        <a href="{{ url_for('loan_types') }}">
+
+            <i class="bi bi-plus-circle-fill"></i>
+
+            New Loan
+
+        </a>
+
+
+        <!-- Loan History -->
+
+        <a
+            href="{{ url_for('loan_history') }}"
+            class="active">
+
+            <i class="bi bi-clock-history"></i>
+
+            Loan History
+
+        </a>
+
+
+        <!-- EMI Calculator -->
+
+        <a href="{{ url_for('emi_calculator') }}">
+
+            <i class="bi bi-calculator-fill"></i>
+
+            EMI Calculator
+
+        </a>
+
+
+        <!-- Reports -->
+
+        <a href="{{ url_for('reports') }}">
+
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+
+            Reports
+
+        </a>
+
+
+        <!-- Profile -->
+
+        <a href="{{ url_for('profile') }}">
+
+            <i class="bi bi-person-circle"></i>
+
+            Profile
+
+        </a>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <div class="main-content">
+
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <div class="history-page-header">
+
+            <div class="history-header-content">
+
+                <div class="history-header-icon">
+
+                    <i class="bi bi-clock-history"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h1>
+                        Loan History
+                    </h1>
+
+                    <p>
+                        View, track and filter all your previous
+                        loan eligibility checks.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-header-badge">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                Eligibility Records
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FILTER SECTION
+        ================================================== -->
+
+        <div class="loan-filter-card">
+
+            <div class="filter-title">
+
+                <i class="bi bi-funnel-fill"></i>
+
+                Filter Loan History
+
+            </div>
+
+
+            <form
+                method="GET"
+                action="{{ url_for('loan_history') }}">
+
+
+                <div class="row g-3 align-items-end">
+
+
+                    <!-- LOAN TYPE -->
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <label class="filter-label">
+
+                            <i class="bi bi-bank"></i>
+
+                            Loan Type
+
+                        </label>
+
+
+                        <select
+                            name="loan_type"
+                            class="form-select filter-input">
+
+
+                            <option value="">
+
+                                All Loan Types
+
+                            </option>
+
+
+                            <!-- PERSONAL -->
+
+                            <option
+                                value="personal"
+
+                                {% if selected_loan_type|lower == "personal" %}
+                                selected
+                                {% endif %}>
+
+                                Personal Loan
+
+                            </option>
+
+
+                            <!-- HOME -->
+
+                            <option
+                                value="home"
+
+                                {% if selected_loan_type|lower == "home" %}
+                                selected
+                                {% endif %}>
+
+                                Home Loan
+
+                            </option>
+                             <!-- VEHICLE LOAN -->
+
+        <option
+            value="vehicle"
+            {% if selected_loan_type|lower == "vehicle" %}
+            selected
+            {% endif %}>
+            Vehicle Loan
+        </option>
+
+
+                            <!-- EDUCATION -->
+
+                            <option
+                                value="education"
+
+                                {% if selected_loan_type|lower == "education" %}
+                                selected
+                                {% endif %}>
+
+                                Education Loan
+
+                            </option>
+
+
+                            <!-- AGRICULTURE -->
+
+                            <option
+                                value="agriculture"
+
+                                {% if selected_loan_type|lower == "agriculture" %}
+                                selected
+                                {% endif %}>
+
+                                Agricultural Loan
+
+                            </option>
+
+
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label class="filter-label">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            Status
+
+                        </label>
+
+
+                        <select
+                            name="status"
+                            class="form-select filter-input">
+
+
+                            <option value="">
+
+                                All Status
+
+                            </option>
+
+
+                            <option
+                                value="Eligible"
+
+                                {% if selected_status|lower == "eligible" %}
+                                selected
+                                {% endif %}>
+
+                                Eligible
+
+                            </option>
+
+
+                            <option
+                                value="Not Eligible"
+
+                                {% if selected_status|lower == "not eligible" %}
+                                selected
+                                {% endif %}>
+
+                                Not Eligible
+
+                            </option>
+
+
+                            <option
+                                value="Approved"
+
+                                {% if selected_status|lower == "approved" %}
+                                selected
+                                {% endif %}>
+
+                                Approved
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- RISK -->
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label class="filter-label">
+
+                            <i class="bi bi-shield-exclamation"></i>
+
+                            Risk Level
+
+                        </label>
+
+
+                        <select
+                            name="risk_level"
+                            class="form-select filter-input">
+
+
+                            <option value="">
+
+                                All Risk Levels
+
+                            </option>
+
+
+                            <option
+                                value="Low"
+
+                                {% if selected_risk|lower == "low" %}
+                                selected
+                                {% endif %}>
+
+                                Low Risk
+
+                            </option>
+
+
+                            <option
+                                value="High"
+
+                                {% if selected_risk|lower == "high" %}
+                                selected
+                                {% endif %}>
+
+                                High Risk
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- APPLY -->
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <button
+                            type="submit"
+                            class="btn filter-btn w-100">
+
+                            <i class="bi bi-funnel-fill"></i>
+
+                            Apply
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CLEAR -->
+
+                <div class="mt-3">
+
+                    <a
+                        href="{{ url_for('loan_history') }}"
+                        class="clear-filter-btn">
+
+                        <i class="bi bi-x-circle"></i>
+
+                        Clear All Filters
+
+                    </a>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- =================================================
+             HISTORY TABLE
+        ================================================== -->
+
+        <div class="history-card mt-4">
+
+
+            <div class="history-table-title">
+
+
+                <div>
+
+                    <h4>
+
+                        <i class="bi bi-list-check"></i>
+
+                        Eligibility Records
+
+                    </h4>
+
+
+                    <p>
+
+                        Your previous loan eligibility results
+
+                    </p>
+
+                </div>
+
+
+                <span class="record-count">
+
+                    {{ applications|length }}
+
+                    Records
+
+                </span>
+
+
+            </div>
+
+
+            <div class="table-responsive">
+
+
+                <table
+                    class="table history-table align-middle">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Applicant Name</th>
+
+                            <th>Loan Type</th>
+
+                            <th>Requested Amount</th>
+
+                            <th>Recommended Amount</th>
+
+                            <th>Eligibility Score</th>
+
+                            <th>Credit Score</th>
+
+                            <th>Risk Level</th>
+
+                            <th>Interest Rate</th>
+
+                            <th>Tenure</th>
+
+                            <th>EMI</th>
+
+                            <th>Status</th>
+
+                            <th>Application Date</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% if applications %}
+
+
+                        {% for loan in applications %}
+
+
+                        <tr>
+
+
+                            <!-- ID -->
+
+                            <td>
+
+                                {{ loop.index }}
+
+                            </td>
+
+
+                            <!-- APPLICANT -->
+
+                            <td>
+
+                                <strong>
+
+                                    {{ loan[2] }}
+
+                                </strong>
+
+                            </td>
+
+
+                            <!-- LOAN TYPE -->
+
+                            <td>
+
+                                {% if loan[1]|lower == "personal" %}
+
+                                    <strong>Personal Loan</strong>
+
+                                {% elif loan[1]|lower == "home" %}
+
+                                    <strong>Home Loan</strong>
+
+                                {% elif loan[1]|lower == "education" %}
+
+                                    <strong>Education Loan</strong>
+
+                                {% elif loan[1]|lower == "agriculture" %}
+
+                                    <strong>Agricultural Loan</strong>
+
+                                {% else %}
+
+                                    <strong>{{ loan[1] }}</strong>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- REQUESTED -->
+
+                            <td>
+
+                                ₹{{ "{:,.0f}".format(loan[3] or 0) }}
+
+                            </td>
+
+
+                            <!-- RECOMMENDED -->
+
+                            <td>
+
+                                ₹{{ "{:,.0f}".format(loan[4] or 0) }}
+
+                            </td>
+
+
+                            <!-- ELIGIBILITY SCORE -->
+
+                            <td>
+
+                                <strong>
+
+                                    {{ loan[5] or 0 }}%
+
+                                </strong>
+
+                            </td>
+
+
+                            <!-- CREDIT SCORE -->
+
+                            <td>
+
+                                {{ loan[6] or 0 }}
+
+                            </td>
+
+
+                            <!-- RISK -->
+
+                            <td>
+
+
+                                {% if loan[7] and loan[7]|lower == "low" %}
+
+
+                                    <span class="risk-badge low">
+
+                                        Low
+
+                                    </span>
+
+
+                                {% elif loan[7] and loan[7]|lower == "medium" %}
+
+
+                                    <span class="risk-badge medium">
+
+                                        Medium
+
+                                    </span>
+
+
+                                {% else %}
+
+
+                                    <span class="risk-badge high">
+
+                                        High
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <!-- INTEREST -->
+
+                            <td>
+
+                                {{ "%.2f"|format(loan[8] or 0) }}%
+
+                            </td>
+
+
+                            <!-- TENURE -->
+
+                            <td>
+
+                                {{ loan[9] or 0 }} Years
+
+                            </td>
+
+
+                            <!-- EMI -->
+
+                            <td>
+
+                                ₹{{ "{:,.0f}".format(loan[10] or 0) }}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+
+                                {% if loan[13]|lower == "eligible" %}
+
+
+                                    <span
+                                        class="status-badge eligible">
+
+                                        <i class="bi bi-check-circle-fill"></i>
+
+                                        Eligible
+
+                                    </span>
+
+
+                                {% elif loan[13]|lower == "approved" %}
+
+
+                                    <span
+                                        class="status-badge eligible">
+
+                                        <i class="bi bi-check-circle-fill"></i>
+
+                                        Approved
+
+                                    </span>
+
+
+                                {% else %}
+
+
+                                    <span
+                                        class="status-badge not-eligible">
+
+                                        <i class="bi bi-x-circle-fill"></i>
+
+                                        Not Eligible
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <!-- DATE -->
+
+                            <td>
+
+                                {{ loan[14] }}
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+
+                        <tr>
+
+                            <td
+                                colspan="13"
+                                class="text-center no-history">
+
+
+                                <i
+                                    class="bi bi-folder2-open">
+                                </i>
+
+
+                                <h5>
+
+                                    No Loan Applications Found
+
+                                </h5>
+
+
+                                <p>
+
+                                    No records match your
+                                    selected filters.
+
+                                </p>
+
+
+                                <a
+                                    href="{{ url_for('loan_types') }}"
+                                    class="btn new-loan-btn">
+
+
+                                    <i
+                                        class="bi bi-plus-circle-fill">
+                                    </i>
+
+                                    Start New Loan Check
+
+
+                                </a>
+
+
+                            </td>
+
+                        </tr>
+
+
+                    {% endif %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <div class="text-center mt-5 mb-3">
+
+            <hr>
+
+            <p class="text-muted">
+
+                © 2026 Personalized Loan Eligibility Checker
+                with Bank Recommendation
+
+                <br>
+
+                Developed using Flask • MySQL • HTML • CSS •
+                Bootstrap • JavaScript
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

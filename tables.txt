@@ -1,0 +1,143 @@
+use loan_prediction;
+mysql> show tables;
++---------------------------+
+| Tables_in_loan_prediction |
++---------------------------+
+| admin_settings            |
+| admins                    |
+| banks                     |
+| loan_applications         |
+| messages                  |
+| required_documents        |
+| user_activity             |
+| users                     |
++-------------------------
+
+
+ desc admin_settings;
++-------------------------------+--------------+------+-----+---------+-------+
+| Field                         | Type         | Null | Key | Default | Extra |
++-------------------------------+--------------+------+-----+---------+-------+
+| admin_id                      | int          | NO   | PRI | NULL    |       |
+| default_interest_rate         | decimal(5,2) | NO   |     | 8.50    |       |
+| default_max_loan_tenure       | int          | NO   |     | 20      |       |
+| default_eligibility_threshold | int          | NO   |     | 50      |       |
+| maintenance_mode              | tinyint(1)   | NO   |     | 0       |       |
+| allow_user_registration       | tinyint(1)   | NO   |     | 1       |       |
+
+
++-------------------------------+--------------+------+-----+---------+-------+
+ desc admins;
++------------+--------------+------+-----+-------------------+-------------------+
+| Field      | Type         | Null | Key | Default           | Extra             |
++------------+--------------+------+-----+-------------------+-------------------+
+| id         | int          | NO   | PRI | NULL              | auto_increment    |
+| full_name  | varchar(100) | NO   |     | NULL              |                   |
+| email      | varchar(150) | NO   | UNI | NULL              |                   |
+| password   | varchar(255) | NO   |     | NULL              |                   |
+| created_at | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++------------+--------------+------+-----+-------------------+-------------------+
+
+
+mysql> desc banks;
++----------------------+-------------+------+-----+---------+-------+
+| Field                | Type        | Null | Key | Default | Extra |
++----------------------+-------------+------+-----+---------+-------+
+| Bank_ID              | text        | YES  |     | NULL    |       |
+| Bank_Name            | text        | YES  |     | NULL    |       |
+| Loan_Type            | text        | YES  |     | NULL    |       |
+| Interest_Rate        | double      | YES  |     | NULL    |       |
+| Processing_Fee       | double      | YES  |     | NULL    |       |
+| Minimum_Income       | bigint      | YES  |     | NULL    |       |
+| Maximum_Loan_Amount  | bigint      | YES  |     | NULL    |       |
+| Minimum_Credit_Score | bigint      | YES  |     | NULL    |       |
+| Maximum_Tenure       | bigint      | YES  |     | NULL    |       |
+| Employment_Type      | text        | YES  |     | NULL    |       |
+| Collateral_Required  | text        | YES  |     | NULL    |       |
+| Loan_Status          | text        | YES  |     | NULL    |       |
+| Prepayment_Charges   | double      | YES  |     | NULL    |       |
+| Foreclosure_Charges  | double      | YES  |     | NULL    |       |
+| Special_Features     | text        | YES  |     | NULL    |       |
+| Bank_Rating          | double      | YES  |     | NULL    |       |
+| status               | varchar(20) | YES  |     | Active  |       |
++----------------------+-------------+------+-----+---------+-------+
+
+
+mysql> desc loan_applications;
++--------------------+---------------+------+-----+-------------------+-------------------+
+| Field              | Type          | Null | Key | Default           | Extra             |
++--------------------+---------------+------+-----+-------------------+-------------------+
+| id                 | int           | NO   | PRI | NULL              | auto_increment    |
+| user_id            | int           | NO   | MUL | NULL              |                   |
+| loan_type          | varchar(50)   | YES  |     | NULL              |                   |
+| applicant_name     | varchar(100)  | YES  |     | NULL              |                   |
+| requested_amount   | decimal(12,2) | YES  |     | NULL              |                   |
+| recommended_amount | decimal(12,2) | YES  |     | NULL              |                   |
+| eligibility_score  | int           | YES  |     | NULL              |                   |
+| credit_score       | int           | YES  |     | NULL              |                   |
+| risk_level         | varchar(30)   | YES  |     | NULL              |                   |
+| interest_rate      | decimal(5,2)  | YES  |     | NULL              |                   |
+| tenure             | int           | YES  |     | NULL              |                   |
+| emi                | decimal(12,2) | YES  |     | NULL              |                   |
+| total_interest     | decimal(12,2) | YES  |     | NULL              |                   |
+| total_payment      | decimal(12,2) | YES  |     | NULL              |                   |
+| status             | varchar(30)   | YES  |     | Approved          |                   |
+| application_date   | timestamp     | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++--------------------+---------------+------+-----+-------------------+-------------------+
+
+
+mysql> desc messages;
++------------+--------------+------+-----+-------------------+-------------------+
+| Field      | Type         | Null | Key | Default           | Extra             |
++------------+--------------+------+-----+-------------------+-------------------+
+| id         | int          | NO   | PRI | NULL              | auto_increment    |
+| name       | varchar(100) | NO   |     | NULL              |                   |
+| email      | varchar(150) | NO   |     | NULL              |                   |
+| message    | text         | NO   |     | NULL              |                   |
+| status     | varchar(20)  | YES  |     | New               |                   |
+| created_at | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++------------+--------------+------+-----+-------------------+-------------------+
+6 rows in set (0.025 sec)
+
+desc required_documents;
++-------------------+------+------+-----+---------+-------+
+| Field             | Type | Null | Key | Default | Extra |
++-------------------+------+------+-----+---------+-------+
+| Document_ID       | text | YES  |     | NULL    |       |
+| Loan_Type         | text | YES  |     | NULL    |       |
+| Document_Name     | text | YES  |     | NULL    |       |
+| Document_Category | text | YES  |     | NULL    |       |
+| Mandatory         | text | YES  |     | NULL    |       |
+| Applicable_For    | text | YES  |     | NULL    |       |
+| Description       | text | YES  |     | NULL    |       |
+| Format_Accepted   | text | YES  |     | NULL    |       |
++-------------------+------+------+-----+---------+-------+
+
+
+mysql> desc user_activity;
++------------------+--------------+------+-----+-------------------+-------------------+
+| Field            | Type         | Null | Key | Default           | Extra             |
++------------------+--------------+------+-----+-------------------+-------------------+
+| id               | int          | NO   | PRI | NULL              | auto_increment    |
+| user_id          | int          | YES  |     | NULL              |                   |
+| user_name        | varchar(150) | YES  |     | NULL              |                   |
+| activity         | varchar(100) | YES  |     | NULL              |                   |
+| activity_details | varchar(255) | YES  |     | NULL              |                   |
+| activity_time    | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++------------------+--------------+------+-----+-------------------+-------------------+
+
+
+
+mysql> desc users;
++-----------+--------------+------+-----+---------+----------------+
+| Field     | Type         | Null | Key | Default | Extra          |
++-----------+--------------+------+-----+---------+----------------+
+| id        | int          | NO   | PRI | NULL    | auto_increment |
+| full_name | varchar(100) | NO   |     | NULL    |                |
+| email     | varchar(100) | NO   |     | NULL    |                |
+| mobile    | varchar(15)  | NO   |     | NULL    |                |
+| username  | varchar(50)  | NO   | UNI | NULL    |                |
+| gender    | varchar(20)  | YES  |     | NULL    |                |
+| password  | varchar(255) | NO   |     | NULL    |                |
+| address   | text         | YES  |     | NULL    |                |
++-----------+--------------+------+-----+---------+----------------+

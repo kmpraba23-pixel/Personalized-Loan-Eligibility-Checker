@@ -1,0 +1,13 @@
+# Files containing passwords
+config.py
+bank.py
+.env
+
+# Python temporary files
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# VS Code settings
+.vscode/

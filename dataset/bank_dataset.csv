@@ -1,0 +1,76 @@
+Bank_ID,Bank_Name,Loan_Type,Interest_Rate,Processing_Fee,Minimum_Income,Maximum_Loan_Amount,Minimum_Credit_Score,Maximum_Tenure,Employment_Type,Collateral_Required,Loan_Status,Prepayment_Charges,Foreclosure_Charges,Special_Features,Bank_Rating
+BK001,State Bank of India,Personal,13.44,2.35,430000,2400000,759,1,Salaried,No,Available,2.46,3.19,Instant Approval,4
+BK002,State Bank of India,Home,7.2,0.44,240000,99000000,744,20,Business,Yes,Not Available,2.38,2.49,"Online Application, Government Subsidy Available",3.7
+BK003,State Bank of India,Vehicle,10.76,0.57,300000,400000,677,5,All,No,Available,1.54,1.99,"Doorstep Service, Low EMI",3.8
+BK004,State Bank of India,Education,10.27,0.5,150000,5900000,687,10,All,No,Available,0.8,3.52,Instant Approval,4.8
+BK005,State Bank of India,Agriculture,8.42,0.81,220000,2100000,656,5,All,Yes,Available,1.08,2.39,No Hidden Charges,4.1
+BK006,HDFC Bank,Personal,11.78,1.23,350000,2500000,702,5,Business,No,Available,1.91,2.71,"Flexible Repayment, Women Special Scheme, Instant Approval",4.1
+BK007,HDFC Bank,Home,6.74,0.98,190000,95200000,721,15,Business,Yes,Available,1.99,0.53,"Balance Transfer Facility, Fast Processing, Online Application",4.4
+BK008,HDFC Bank,Vehicle,8.65,0.79,380000,4600000,689,5,Salaried,Yes,Available,1.71,1.51,Fast Processing,3.9
+BK009,HDFC Bank,Education,7.65,1.35,250000,4000000,726,10,All,Yes,Available,0.08,1.49,"No Hidden Charges, Instant Approval, Government Subsidy Available",4.5
+BK010,HDFC Bank,Agriculture,7.78,0.64,210000,3500000,698,10,Farmer,No,Available,1.56,3.06,"Women Special Scheme, Fast Processing",4.9
+BK011,ICICI Bank,Personal,10.03,2.13,260000,2300000,756,5,Salaried,No,Available,0.04,2.51,"Women Special Scheme, Fast Processing",4.6
+BK012,ICICI Bank,Home,7.07,0.4,330000,38200000,710,15,Self Employed,Yes,Available,1.02,1.09,"Fast Processing, No Hidden Charges",5
+BK013,ICICI Bank,Vehicle,10.32,1.28,300000,4500000,768,7,Business,Yes,Available,2.63,1.65,"No Hidden Charges, Fast Processing, Women Special Scheme",4.3
+BK014,ICICI Bank,Education,11.3,0.56,340000,6500000,718,15,All,No,Available,2.91,1.33,"Women Special Scheme, Doorstep Service",3.6
+BK015,ICICI Bank,Agriculture,7.14,0.94,270000,3400000,692,5,All,Yes,Available,1.98,1.23,"Instant Approval, Fast Processing",4.4
+BK016,Axis Bank,Personal,13.49,1.28,380000,2300000,658,10,Self Employed,No,Available,2.19,0.45,"Women Special Scheme, Balance Transfer Facility, Government Subsidy Available",4.3
+BK017,Axis Bank,Home,8.79,0.28,180000,5900000,743,15,Self Employed,Yes,Available,1.7,0.16,Doorstep Service,3.7
+BK018,Axis Bank,Vehicle,11.05,0.53,330000,2400000,697,5,All,Yes,Available,1.97,2.44,Instant Approval,4.4
+BK019,Axis Bank,Education,7.66,1.25,260000,7700000,740,15,All,Yes,Available,0.95,0.45,Balance Transfer Facility,4.7
+BK020,Axis Bank,Agriculture,7.44,0.9,210000,3200000,671,5,All,No,Available,1.72,2.55,"Flexible Repayment, Women Special Scheme, Low EMI",4.4
+BK021,Punjab National Bank,Personal,14.53,2.21,460000,1400000,692,1,Business,No,Available,0.48,0.11,"Balance Transfer Facility, Flexible Repayment",4.3
+BK022,Punjab National Bank,Home,8.86,0.53,180000,27500000,789,20,All,Yes,Available,0.4,2.65,"Balance Transfer Facility, Government Subsidy Available",4.1
+BK023,Punjab National Bank,Vehicle,10.43,0.82,280000,3600000,689,3,Self Employed,Yes,Available,2.26,2.32,"No Hidden Charges, Instant Approval, Low EMI",3.7
+BK024,Punjab National Bank,Education,8.03,0.41,310000,1100000,724,15,All,Yes,Available,2.5,2.48,"Online Application, No Hidden Charges, Instant Approval",4.1
+BK025,Punjab National Bank,Agriculture,8.63,0.32,240000,3000000,654,20,All,No,Available,0.19,2.08,"Balance Transfer Facility, Government Subsidy Available, Women Special Scheme",4.3
+BK026,Bank of Baroda,Personal,14.12,2.34,300000,1800000,666,10,Salaried,No,Available,2.16,3.99,"Government Subsidy Available, Women Special Scheme",4.7
+BK027,Bank of Baroda,Home,7.49,0.73,180000,20800000,788,30,Business,Yes,Available,1.13,1.68,"No Hidden Charges, Doorstep Service, Fast Processing",4.1
+BK028,Bank of Baroda,Vehicle,10.47,1.58,320000,3900000,706,3,All,No,Available,0.41,3.04,"Women Special Scheme, Fast Processing, Instant Approval",4.7
+BK029,Bank of Baroda,Education,11.18,0.4,250000,1100000,718,15,All,Yes,Available,1.72,1.79,"Balance Transfer Facility, Instant Approval, Women Special Scheme",3.8
+BK030,Bank of Baroda,Agriculture,8.81,0.3,180000,2100000,660,5,Farmer,Yes,Available,1.37,0.23,Fast Processing,4.8
+BK031,Canara Bank,Personal,15.04,1.37,590000,600000,701,10,Salaried,No,Available,1.51,0.49,Instant Approval,4.8
+BK032,Canara Bank,Home,7.71,0.39,180000,67900000,786,20,Self Employed,Yes,Available,1.89,2.14,"Government Subsidy Available, Doorstep Service",4.8
+BK033,Canara Bank,Vehicle,8.81,0.7,390000,1800000,673,5,All,No,Available,2.91,0.83,"Online Application, Fast Processing, Doorstep Service",3.6
+BK034,Canara Bank,Education,8.76,1,390000,900000,701,5,All,No,Available,2.28,3.32,"Fast Processing, Women Special Scheme, Balance Transfer Facility",4.5
+BK035,Canara Bank,Agriculture,8.71,0.48,190000,1000000,655,20,All,No,Available,0.99,3.75,Flexible Repayment,4.3
+BK036,Union Bank of India,Personal,10.5,2.45,260000,1400000,725,5,All,No,Available,2.11,2.57,"Instant Approval, Online Application, Women Special Scheme",4.5
+BK037,Union Bank of India,Home,8.59,0.5,240000,67900000,742,15,Salaried,Yes,Available,2.18,0.06,"Flexible Repayment, Fast Processing",4.1
+BK038,Union Bank of India,Vehicle,11.24,1.28,300000,4600000,748,7,Salaried,Yes,Available,2.8,0.16,"Balance Transfer Facility, Instant Approval, Doorstep Service",3.6
+BK039,Union Bank of India,Education,9.87,0.53,150000,1900000,678,15,All,Yes,Available,2.25,2.83,Flexible Repayment,4.7
+BK040,Union Bank of India,Agriculture,7.9,0.72,150000,3300000,676,15,All,Yes,Available,1.19,2.98,"Doorstep Service, Government Subsidy Available",4.6
+BK041,Indian Bank,Personal,12.77,1.51,380000,800000,758,10,Self Employed,No,Available,1.34,2.85,"No Hidden Charges, Balance Transfer Facility, Doorstep Service",4.4
+BK042,Indian Bank,Home,7.89,0.75,300000,68700000,725,25,Self Employed,Yes,Available,0.88,1.72,"Flexible Repayment, Fast Processing",4.2
+BK043,Indian Bank,Vehicle,9.67,1.37,270000,3900000,774,3,All,Yes,Available,2.65,1.98,"No Hidden Charges, Instant Approval, Flexible Repayment",4
+BK044,Indian Bank,Education,9.48,0.5,390000,3600000,678,15,All,No,Available,2.3,1.83,"Flexible Repayment, Fast Processing, Low EMI",4
+BK045,Indian Bank,Agriculture,8.62,0.83,220000,600000,662,15,All,Yes,Available,2.05,0.98,"Doorstep Service, Low EMI, Flexible Repayment",3.9
+BK046,Kotak Mahindra Bank,Personal,12.62,1.79,450000,2700000,732,1,Salaried,No,Available,0.92,1.03,"Balance Transfer Facility, No Hidden Charges",4.7
+BK047,Kotak Mahindra Bank,Home,8.27,0.4,180000,16200000,704,20,All,Yes,Not Available,1.97,2.48,"Government Subsidy Available, Balance Transfer Facility, Doorstep Service",3.9
+BK048,Kotak Mahindra Bank,Vehicle,9.97,1.23,270000,600000,677,5,Self Employed,Yes,Available,0.41,0.69,"Women Special Scheme, Fast Processing, Low EMI",3.8
+BK049,Kotak Mahindra Bank,Education,8.16,0.84,360000,600000,663,10,All,Yes,Available,2.38,0.74,"Instant Approval, Flexible Repayment",4.1
+BK050,Kotak Mahindra Bank,Agriculture,8.95,0.37,240000,3700000,665,20,All,Yes,Available,1.8,3.09,"Instant Approval, Women Special Scheme, Fast Processing",3.7
+BK051,IDBI Bank,Personal,11.73,1.05,550000,2600000,758,10,All,No,Available,2,2.71,"Flexible Repayment, Instant Approval",4.4
+BK052,IDBI Bank,Home,7.34,0.63,200000,4800000,739,25,Self Employed,Yes,Available,2.27,1.35,"Fast Processing, No Hidden Charges, Online Application",4
+BK053,IDBI Bank,Vehicle,10.01,1.89,220000,300000,693,5,All,Yes,Available,1.21,0.01,Women Special Scheme,3.9
+BK054,IDBI Bank,Education,8.07,1.25,160000,5600000,730,5,All,Yes,Not Available,0.81,2.81,"Instant Approval, Doorstep Service",3.7
+BK055,IDBI Bank,Agriculture,8.05,0.28,230000,2400000,660,20,All,Yes,Available,1.82,1.25,Flexible Repayment,4.2
+BK056,IndusInd Bank,Personal,14.74,1.44,450000,2200000,749,10,Business,No,Available,2.17,2.79,Doorstep Service,3.5
+BK057,IndusInd Bank,Home,8.91,0.79,190000,22800000,791,25,Self Employed,Yes,Available,1.34,1.15,Balance Transfer Facility,3.6
+BK058,IndusInd Bank,Vehicle,8.99,0.91,260000,1100000,680,7,Salaried,Yes,Available,2.22,3.69,"Low EMI, No Hidden Charges",4.3
+BK059,IndusInd Bank,Education,7.8,0.41,360000,7100000,733,10,All,No,Available,1.78,3.46,"Balance Transfer Facility, Fast Processing, No Hidden Charges",4.1
+BK060,IndusInd Bank,Agriculture,8.78,0.3,200000,1400000,670,20,Farmer,Yes,Not Available,0.96,0.17,"Doorstep Service, Balance Transfer Facility",3.6
+BK061,Yes Bank,Personal,13.12,2.43,260000,1900000,725,5,Business,No,Available,2.26,2.36,Government Subsidy Available,4.3
+BK062,Yes Bank,Home,7,0.69,300000,50600000,718,15,Business,Yes,Available,1.63,2.93,"Online Application, Low EMI",4.1
+BK063,Yes Bank,Vehicle,10.44,1.53,250000,1100000,727,3,Salaried,Yes,Not Available,0.3,1,"Government Subsidy Available, Flexible Repayment, Instant Approval",3.6
+BK064,Yes Bank,Education,8.83,0.49,270000,4000000,700,15,All,Yes,Available,1.46,2.1,"Online Application, Balance Transfer Facility",3.7
+BK065,Yes Bank,Agriculture,7.56,0.99,260000,3100000,707,5,Farmer,Yes,Available,0.04,3.49,"Online Application, Fast Processing, Instant Approval",4.3
+BK066,Federal Bank,Personal,10.91,1.21,460000,900000,687,10,Salaried,No,Available,1.39,1.43,"Women Special Scheme, Flexible Repayment",3.6
+BK067,Federal Bank,Home,7.33,0.82,300000,27800000,721,20,Self Employed,Yes,Available,2.75,1.24,"Balance Transfer Facility, Online Application, No Hidden Charges",4.2
+BK068,Federal Bank,Vehicle,10.71,1.9,210000,3500000,677,5,Business,Yes,Available,2.92,2.78,Instant Approval,4.9
+BK069,Federal Bank,Education,7.91,0.37,350000,2900000,654,15,All,Yes,Available,1.83,0.27,"Fast Processing, Flexible Repayment",4.3
+BK070,Federal Bank,Agriculture,8.71,0.76,240000,3900000,692,5,All,Yes,Available,2.68,3.97,"Fast Processing, Doorstep Service, Low EMI",4.9
+BK071,UCO Bank,Personal,12.05,2.41,570000,2100000,703,10,Self Employed,No,Available,1.34,1.54,Online Application,3.7
+BK072,UCO Bank,Home,6.65,0.82,150000,57700000,747,25,Self Employed,Yes,Available,0.83,1.22,"Fast Processing, Online Application, Balance Transfer Facility",4.5
+BK073,UCO Bank,Vehicle,8.84,0.66,260000,4900000,744,3,All,Yes,Available,0.1,1.62,"Low EMI, Online Application, Government Subsidy Available",4.4
+BK074,UCO Bank,Education,9.86,0.44,200000,5700000,668,5,All,No,Available,0.76,0.8,Fast Processing,3.9
+BK075,UCO Bank,Agriculture,8.32,0.99,220000,3800000,706,5,All,No,Available,1.01,1.31,"No Hidden Charges, Government Subsidy Available",4.3

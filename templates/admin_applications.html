@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Applications | Admin | LoanChecker</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <style>
+
+        /* =====================================================
+           ADMIN APPLICATIONS PAGE
+        ===================================================== */
+
+        .admin-page {
+            padding: 10px 0 40px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-title-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .page-title-area h2 {
+            margin: 0;
+
+            color: #102a5c;
+
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .page-title-area p {
+            margin: 5px 0 0;
+
+            color: #718096;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           STAT CARDS
+        ===================================================== */
+
+        .application-stat-card {
+
+            background: #ffffff;
+
+            border: 1px solid #e8eef7;
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            height: 100%;
+
+            box-shadow:
+                0 7px 22px rgba(24,55,100,0.06);
+
+            transition: 0.25s;
+        }
+
+        .application-stat-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 28px rgba(20,104,255,0.10);
+        }
+
+
+        .application-stat-icon {
+
+            width: 44px;
+            height: 44px;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #edf5ff;
+
+            color: #1468ff;
+
+            font-size: 19px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .application-stat-card span {
+
+            display: block;
+
+            color: #718096;
+
+            font-size: 12px;
+
+            font-weight: 500;
+
+            margin-bottom: 5px;
+        }
+
+
+        .application-stat-card strong {
+
+            display: block;
+
+            color: #102a5c;
+
+            font-size: 24px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           APPLICATION TABLE CARD
+        ===================================================== */
+
+        .application-table-card {
+
+            background: #ffffff;
+
+            border: 1px solid #e8eef7;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 25px rgba(24,55,100,0.06);
+
+            overflow: hidden;
+        }
+
+
+        .application-table-header {
+
+            padding: 20px 22px;
+
+            border-bottom: 1px solid #edf1f7;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .application-table-header h4 {
+
+            margin: 0;
+
+            color: #102a5c;
+
+            font-size: 17px;
+
+            font-weight: 700;
+        }
+
+
+        .application-table-header p {
+
+            margin: 4px 0 0;
+
+            color: #7b8798;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        .application-search {
+
+            position: relative;
+
+            width: 260px;
+        }
+
+
+        .application-search i {
+
+            position: absolute;
+
+            left: 13px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #8a98ab;
+
+            z-index: 2;
+        }
+
+
+        .application-search input {
+
+            width: 100%;
+
+            height: 40px;
+
+            border: 1px solid #dce5f1;
+
+            border-radius: 9px;
+
+            padding-left: 38px;
+
+            font-size: 12px;
+
+            background: #fbfcff;
+        }
+
+
+        .application-search input:focus {
+
+            border-color: #1468ff;
+
+            box-shadow:
+                0 0 0 3px rgba(20,104,255,0.08);
+
+            outline: none;
+        }
+
+
+        /* =====================================================
+           FILTER
+        ===================================================== */
+
+        .application-filter {
+
+            height: 40px;
+
+            border: 1px solid #dce5f1;
+
+            border-radius: 9px;
+
+            padding: 0 12px;
+
+            font-size: 12px;
+
+            color: #526071;
+
+            background: #fbfcff;
+        }
+
+
+        .application-filter:focus {
+
+            border-color: #1468ff;
+
+            box-shadow:
+                0 0 0 3px rgba(20,104,255,0.08);
+
+            outline: none;
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .application-table-wrapper {
+
+            overflow-x: auto;
+        }
+
+
+        .application-table {
+
+            width: 100%;
+
+            margin: 0;
+
+            border-collapse: collapse;
+
+            min-width: 1100px;
+        }
+
+
+        .application-table thead {
+
+            background: #f7f9fd;
+        }
+
+
+        .application-table th {
+
+            padding: 14px 16px;
+
+            color: #65748b;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.35px;
+
+            border-bottom: 1px solid #e8eef7;
+
+            white-space: nowrap;
+        }
+
+
+        .application-table td {
+
+            padding: 15px 16px;
+
+            color: #344054;
+
+            font-size: 12px;
+
+            border-bottom: 1px solid #edf1f7;
+
+            vertical-align: middle;
+
+            white-space: nowrap;
+        }
+
+
+        .application-table tbody tr {
+
+            transition: 0.2s;
+        }
+
+
+        .application-table tbody tr:hover {
+
+            background: #f9fbff;
+        }
+
+
+        .application-table tbody tr:last-child td {
+
+            border-bottom: none;
+        }
+
+
+        /* =====================================================
+           APPLICANT
+        ===================================================== */
+
+        .applicant-cell {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .applicant-avatar {
+
+            width: 36px;
+            height: 36px;
+
+            border-radius: 10px;
+
+            background: #edf5ff;
+
+            color: #1468ff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 15px;
+
+            flex-shrink: 0;
+        }
+
+
+        .applicant-name {
+
+            color: #172b4d;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        .applicant-email {
+
+            color: #8793a5;
+
+            font-size: 10px;
+
+            margin-top: 2px;
+        }
+
+
+        /* =====================================================
+           LOAN TYPE
+        ===================================================== */
+
+        .loan-type-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 6px 9px;
+
+            border-radius: 7px;
+
+            background: #f0f5ff;
+
+            color: #315fc4;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           SCORE
+        ===================================================== */
+
+        .score-value {
+
+            font-weight: 700;
+
+            color: #172b4d;
+        }
+
+
+        /* =====================================================
+           RISK
+        ===================================================== */
+
+        .risk-badge {
+
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .risk-low {
+
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+
+        .risk-medium {
+
+            background: #fef3c7;
+
+            color: #a16207;
+        }
+
+
+        .risk-high {
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .status-eligible {
+
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+
+        .status-not-eligible {
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           AMOUNT
+        ===================================================== */
+
+        .amount-value {
+
+            color: #172b4d;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           VIEW BUTTON
+        ===================================================== */
+
+        .view-application-btn {
+
+            width: 34px;
+            height: 34px;
+
+            border-radius: 8px;
+
+            border: 1px solid #dce7f8;
+
+            background: #f5f9ff;
+
+            color: #1468ff;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            transition: 0.2s;
+        }
+
+
+        .view-application-btn:hover {
+
+            background: #1468ff;
+
+            color: white;
+
+            border-color: #1468ff;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+        .empty-applications {
+
+            text-align: center;
+
+            padding: 65px 20px;
+        }
+
+
+        .empty-applications i {
+
+            font-size: 50px;
+
+            color: #c5d0df;
+        }
+
+
+        .empty-applications h4 {
+
+            margin-top: 15px;
+
+            color: #344054;
+
+            font-size: 18px;
+
+            font-weight: 700;
+        }
+
+
+        .empty-applications p {
+
+            color: #8793a5;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           PAGINATION
+        ===================================================== */
+
+        .application-pagination {
+
+            padding: 16px 20px;
+
+            border-top: 1px solid #edf1f7;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .application-pagination span {
+
+            color: #8793a5;
+
+            font-size: 11px;
+        }
+
+
+        .pagination-btn {
+
+            border: 1px solid #dce5f1;
+
+            background: white;
+
+            color: #526071;
+
+            padding: 6px 11px;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            text-decoration: none;
+        }
+
+
+        .pagination-btn:hover {
+
+            background: #1468ff;
+
+            border-color: #1468ff;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .page-title-area {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .application-table-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .application-search {
+
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<div class="d-flex">
+
+
+    <!-- =====================================================
+         ADMIN SIDEBAR
+    ===================================================== -->
+
+    <div class="sidebar">
+
+
+        <div class="text-center mb-5">
+
+            <h3 class="logo">
+
+                <i class="bi bi-bank2"></i>
+
+                LoanChecker
+
+            </h3>
+
+        </div>
+
+
+        <!-- Admin Dashboard -->
+
+        <a href="{{ url_for('admin_dashboard') }}">
+
+            <i class="bi bi-grid-1x2-fill"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for('admin_users') }}">
+
+            <i class="bi bi-people-fill"></i>
+
+            Users
+
+        </a>
+
+
+        <a href="{{ url_for('admin_applications') }}" class="active">
+
+            <i class="bi bi-file-earmark-text-fill"></i>
+
+            Loan Applications
+
+        </a>
+
+
+        <a href="{{ url_for('admin_banks') }}">
+
+            <i class="bi bi-bank2"></i>
+
+            Banks
+
+        </a>
+
+
+        <a href="{{ url_for('admin_documents') }}">
+
+            <i class="bi bi-folder-check"></i>
+
+            Documents
+
+        </a>
+
+
+        <a href="{{ url_for('admin_analytics') }}">
+
+            <i class="bi bi-bar-chart-fill"></i>
+
+            Analytics
+
+        </a>
+
+
+        <a href="{{ url_for('admin_profile') }}">
+
+            <i class="bi bi-person-circle"></i>
+
+            Admin Profile
+
+        </a>
+
+
+        <a href="{{ url_for('admin_settings') }}">
+
+            <i class="bi bi-gear-fill"></i>
+
+            Admin Settings
+
+        </a>
+
+
+        <a href="{{ url_for('admin_logout') }}" class="mt-4">
+
+            <i class="bi bi-box-arrow-left"></i>
+
+            Logout
+
+        </a>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ===================================================== -->
+
+    <div class="main-content">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <div class="dashboard-header">
+
+
+            <div>
+
+                <h2>
+
+                    Loan Applications 📋
+
+                </h2>
+
+                <p>
+
+                    Monitor and manage loan applications submitted by users.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <a
+                    href="{{ url_for('admin_dashboard') }}"
+                    class="btn btn-light me-2">
+
+                    <i class="bi bi-grid-1x2-fill"></i>
+
+                    Dashboard
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('admin_logout') }}"
+                    class="btn btn-danger">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             PAGE
+        ================================================== -->
+
+        <div class="admin-page">
+
+
+            <!-- =================================================
+                 PAGE TITLE
+            ================================================= -->
+
+            <div class="page-title-area">
+
+                <div>
+
+                    <h2>
+
+                        All Loan Applications
+
+                    </h2>
+
+                    <p>
+
+                        Review eligibility results and applicant information.
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <a
+                        href="{{ url_for('admin_applications') }}"
+                        class="btn btn-primary btn-sm">
+
+                        <i class="bi bi-arrow-clockwise me-1"></i>
+
+                        Refresh
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================= -->
+
+            <div class="row g-3 mb-4">
+
+
+                <!-- Total -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="application-stat-card">
+
+                        <div class="application-stat-icon">
+
+                            <i class="bi bi-file-earmark-text-fill"></i>
+
+                        </div>
+
+                        <span>
+
+                            Total Applications
+
+                        </span>
+
+                        <strong>
+
+                            {{ applications|length if applications else 0 }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Eligible -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="application-stat-card">
+
+                        <div class="application-stat-icon">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                        </div>
+
+                        <span>
+
+                            Eligible Applications
+
+                        </span>
+
+                        <strong>
+
+                            {{ eligible_count|default(0) }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Not Eligible -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="application-stat-card">
+
+                        <div class="application-stat-icon">
+
+                            <i class="bi bi-x-circle-fill"></i>
+
+                        </div>
+
+                        <span>
+
+                            Not Eligible
+
+                        </span>
+
+                        <strong>
+
+                            {{ not_eligible_count|default(0) }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Pending -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="application-stat-card">
+
+                        <div class="application-stat-icon">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                        </div>
+
+                        <span>
+
+                            Pending
+
+                        </span>
+
+                        <strong>
+
+                            {{ pending_count|default(0) }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 APPLICATION TABLE
+            ================================================= -->
+
+            <div class="application-table-card">
+
+
+                <!-- TABLE HEADER -->
+
+                <div class="application-table-header">
+
+
+                    <div>
+
+                        <h4>
+
+                            <i class="bi bi-list-ul me-2"></i>
+
+                            Application Records
+
+                        </h4>
+
+                        <p>
+
+                            All loan applications received from registered users.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <!-- Filter Form -->
+                        <form id="appFilterForm" method="GET" class="d-flex gap-2 flex-wrap" style="width: 100%;">
+
+                            <!-- Search -->
+                            <div class="application-search" style="flex: 1; min-width: 200px;">
+
+                                <i class="bi bi-search"></i>
+
+                                <input
+                                    type="text"
+                                    name="search"
+                                    placeholder="Search applicant..."
+                                    value="{{ search_query or '' }}">
+
+                            </div>
+
+                            <!-- Status Filter -->
+                            <select
+                                class="application-filter"
+                                name="status">
+
+                                <option value="">All Status</option>
+
+                                <option value="Eligible" {% if status_filter == 'Eligible' %}selected{% endif %}>Eligible</option>
+
+                                <option value="Not Eligible" {% if status_filter == 'Not Eligible' %}selected{% endif %}>Not Eligible</option>
+
+                                <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+
+                            </select>
+
+                            <!-- Loan Type Filter -->
+                            <select
+                                class="application-filter"
+                                name="loan_type">
+
+                                <option value="">All Loan Types</option>
+
+                                <option value="Personal" {% if loan_type_filter == 'Personal' %}selected{% endif %}>Personal</option>
+
+                                <option value="Home" {% if loan_type_filter == 'Home' %}selected{% endif %}>Home</option>
+
+                                <option value="Vehicle" {% if loan_type_filter == 'Vehicle' %}selected{% endif %}>Vehicle</option>
+
+                                <option value="Education" {% if loan_type_filter == 'Education' %}selected{% endif %}>Education</option>
+
+                                <option value="Agriculture" {% if loan_type_filter == 'Agriculture' %}selected{% endif %}>Agriculture</option>
+
+                            </select>
+
+                            <button type="submit" class="btn btn-primary" style="height: 38px;">Apply Filters</button>
+
+                            {% if search_query or status_filter or loan_type_filter %}
+                            <a href="{{ url_for('admin_applications') }}" class="btn btn-secondary" style="height: 38px;">Clear All</a>
+                            {% endif %}
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="application-table-wrapper">
+
+
+                    {% if applications %}
+
+
+                    <table
+                        class="application-table"
+                        id="applicationsTable">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+
+                                    Applicant
+
+                                </th>
+
+                                <th>
+
+                                    Loan Type
+
+                                </th>
+
+                                <th>
+
+                                    Requested Amount
+
+                                </th>
+
+                                <th>
+
+                                    Eligibility Score
+
+                                </th>
+
+                                <th>
+
+                                    Credit Score
+
+                                </th>
+
+                                <th>
+
+                                    Risk Level
+
+                                </th>
+
+                                <th>
+
+                                    Status
+
+                                </th>
+
+                                <th>
+
+                                    Application Date
+
+                                </th>
+
+                                <th>
+
+                                    Action
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for application in applications %}
+
+
+                            <tr>
+
+
+                                <!-- Applicant -->
+
+                                <td>
+
+                                    <div class="applicant-cell">
+
+
+                                        <div class="applicant-avatar">
+
+                                            <i class="bi bi-person-fill"></i>
+
+                                        </div>
+
+
+                                        <div>
+
+                                            <div class="applicant-name">
+
+                                                {{ application.full_name }}
+
+                                            </div>
+
+                                            <div class="applicant-email">
+
+                                                {{ application.email }}
+
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- Loan Type -->
+
+                                <td>
+
+                                    <span class="loan-type-badge">
+
+                                        <i class="bi bi-bank"></i>
+
+                                        {{ application.loan_type }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Requested Amount -->
+
+                                <td>
+
+                                    <span class="amount-value">
+
+                                        ₹{{ "{:,.0f}".format(application.requested_amount|float) }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Eligibility Score -->
+
+                                <td>
+
+                                    <span class="score-value">
+
+                                        {{ application.eligibility_score }}%
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Credit Score -->
+
+                                <td>
+
+                                    <span class="score-value">
+
+                                        {{ application.credit_score }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Risk -->
+
+                                <td>
+
+
+                                    {% set risk =
+                                        application.risk_level|string|lower %}
+
+
+                                    <span class="risk-badge
+                                        {% if risk == 'low' %}
+                                            risk-low
+                                        {% elif risk == 'medium' %}
+                                            risk-medium
+                                        {% else %}
+                                            risk-high
+                                        {% endif %}">
+
+                                        {{ application.risk_level }}
+
+                                    </span>
+
+
+                                </td>
+
+
+                                <!-- Status -->
+
+                                <td>
+
+
+                                    {% set status =
+                                        application.status|string|lower %}
+
+
+                                    {% if status == 'eligible' %}
+
+
+                                        <span class="status-badge status-eligible">
+
+                                            <i class="bi bi-check-circle-fill"></i>
+
+                                            Eligible
+
+                                        </span>
+
+
+                                    {% elif status == 'not eligible' %}
+
+
+                                        <span class="status-badge status-not-eligible">
+
+                                            <i class="bi bi-x-circle-fill"></i>
+
+                                            Not Eligible
+
+                                        </span>
+
+
+                                    {% else %}
+
+
+                                        <span class="status-badge">
+
+                                            <i class="bi bi-hourglass-split"></i>
+
+                                            {{ application.status }}
+
+                                        </span>
+
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <!-- Date -->
+
+                                <td>
+
+                                    {{ application.created_at }}
+
+                                </td>
+
+
+                                <!-- Action -->
+
+                                <td>
+
+                                    <a
+                                        href="{{ url_for(
+                                            'admin_application_details',
+                                            application_id=application.id
+                                        ) }}"
+                                        class="view-application-btn"
+                                        title="View Application">
+
+                                        <i class="bi bi-eye-fill"></i>
+
+                                    </a>
+
+                                </td>
+
+
+                            </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                    {% else %}
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-applications">
+
+                        <i class="bi bi-file-earmark-x"></i>
+
+                        <h4>
+
+                            No Loan Applications Found
+
+                        </h4>
+
+                        <p>
+
+                            No users have submitted a loan application yet.
+
+                        </p>
+
+                    </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                {% if applications %}
+
+                <div class="application-pagination">
+
+                    <span>
+
+                        Showing {{ applications|length }}
+
+                        application(s)
+
+                    </span>
+
+
+                    <div class="d-flex gap-2">
+
+                        <a href="#"
+                           class="pagination-btn">
+
+                            <i class="bi bi-chevron-left"></i>
+
+                        </a>
+
+                        <a href="#"
+                           class="pagination-btn">
+
+                            1
+
+                        </a>
+
+                        <a href="#"
+                           class="pagination-btn">
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================= -->
+
+        <div class="text-center mt-5 mb-3">
+
+            <hr>
+
+            <p class="text-muted">
+
+                © 2026 Personalized Loan Eligibility Checker & Bank Recommendation System
+
+                <br>
+
+                Admin Panel • Flask • MySQL • Machine Learning
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    const searchInput =
+        document.getElementById("applicationSearch");
+
+    const statusFilter =
+        document.getElementById("statusFilter");
+
+    const table =
+        document.getElementById("applicationsTable");
+
+
+    function filterApplications() {
+
+        if (!table) {
+            return;
+        }
+
+        const rows =
+            table.querySelectorAll("tbody tr");
+
+        const searchText =
+            searchInput.value.toLowerCase().trim();
+
+        const selectedStatus =
+            statusFilter.value.toLowerCase();
+
+
+        rows.forEach(function(row) {
+
+            const rowText =
+                row.innerText.toLowerCase();
+
+            const statusCell =
+                row.cells[6]
+                    ? row.cells[6].innerText.toLowerCase().trim()
+                    : "";
+
+
+            const matchesSearch =
+                rowText.includes(searchText);
+
+
+            let matchesStatus = true;
+
+
+            if (selectedStatus !== "all") {
+
+                matchesStatus =
+                    statusCell.includes(selectedStatus);
+
+            }
+
+
+            row.style.display =
+                matchesSearch && matchesStatus
+                    ? ""
+                    : "none";
+
+        });
+
+    }
+
+
+    if (searchInput) {
+
+        searchInput.addEventListener(
+            "input",
+            filterApplications
+        );
+
+    }
+
+
+    if (statusFilter) {
+
+        statusFilter.addEventListener(
+            "change",
+            filterApplications
+        );
+
+    }
+
+</script>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

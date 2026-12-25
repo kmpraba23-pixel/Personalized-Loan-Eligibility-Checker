@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Eligibility Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <i class="bi bi-bank2"></i>
+        LoanChecker
+    </div>
+
+    <a href="/dashboard">
+        <i class="bi bi-house-fill"></i>
+        Dashboard
+    </a>
+
+    <a href="/loan-types">
+        <i class="bi bi-file-earmark-text-fill"></i>
+        New Loan
+    </a>
+
+    <a href="/loan-history">
+        <i class="bi bi-clock-history"></i>
+        Loan History
+    </a>
+
+    <a href="#">
+        <i class="bi bi-person-circle"></i>
+        Profile
+    </a>
+
+    <a href="/logout">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+    </a>
+
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="main-content">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-light bg-white shadow-sm rounded-4 px-4 py-3">
+
+    <div>
+
+        <h4 class="fw-bold text-primary mb-0">
+            Loan Eligibility Result
+        </h4>
+
+        <small class="text-muted">
+            Application ID :
+            {{ session["user_id"] }}-{{ loan_type[:2]|upper }}-2026
+        </small>
+
+    </div>
+
+    <div>
+
+        <span class="fw-semibold">
+            Welcome,
+            {{ full_name }}
+            👋
+        </span>
+
+    </div>
+
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+
+<div class="hero-card mt-4">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            {% if prediction == "Eligible" %}
+
+            <h2 class="text-white fw-bold">
+    🎉 Congratulations!
+</h2>
+
+            <h1 class="display-3 fw-bold text-white">
+    You are Eligible
+</h1>
+
+           <p class="text-white fs-4 mt-3" style="opacity:0.95;">
+    Based on your financial profile, our AI-powered loan eligibility system predicts that you have a high chance of loan approval.
+</p>
+            {% else %}
+
+            <h2 class="text-danger fw-bold">
+                Sorry!
+            </h2>
+
+            <h1 class="display-5 fw-bold">
+                You are Not Eligible
+            </h1>
+
+            <p class="lead text-muted">
+
+                Based on your financial profile, our AI-powered loan eligibility system predicts that your current financial profile is not eligible for this loan. Improve your profile and apply again.
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="col-lg-4 text-center">
+
+            {% if prediction == "Eligible" %}
+
+            <i class="bi bi-patch-check-fill hero-icon"></i>
+
+            {% else %}
+
+            <i class="bi bi-x-octagon-fill hero-icon"></i>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= ANALYTICS ================= -->
+
+<div class="row mt-4">
+
+    <div class="col-lg-3 col-md-6 mb-3">
+
+        <div class="info-card text-center">
+
+            <i class="bi bi-graph-up-arrow fs-1 text-primary"></i>
+
+            <h6 class="mt-3">
+                Eligibility Score
+            </h6>
+
+            <h2 class="fw-bold">
+                {{ eligibility_score }}%
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+
+        <div class="info-card text-center">
+
+            <i class="bi bi-shield-check fs-1 text-success"></i>
+
+            <h6 class="mt-3">
+                Credit Score
+            </h6>
+
+            <h2 class="fw-bold">
+                {{ credit_score }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+
+        <div class="info-card text-center">
+
+            <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+
+            <h6 class="mt-3">
+                Risk Level
+            </h6>
+
+            <h2 class="fw-bold">
+                {{ risk_level }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    {% if prediction == "Eligible" %}
+
+<div class="col-lg-3 col-md-6 mb-3">
+
+    <div class="info-card text-center">
+
+        <i class="bi bi-cash-stack fs-1 text-success"></i>
+
+        <h6 class="mt-3">
+            Monthly EMI
+        </h6>
+
+        <h2 class="fw-bold">
+            ₹{{ emi }}
+        </h2>
+
+    </div>
+
+</div>
+
+{% endif %}
+{% if prediction == "Eligible" %}
+
+<!-- ================= LOAN RECOMMENDATION ================= -->
+
+<div class="row mt-5">
+
+    <div class="col-lg-8">
+
+        <div class="loan-card">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h3>
+                    <i class="bi bi-cash-coin text-success"></i>
+                    Loan Recommendation
+                </h3>
+
+                <span class="badge bg-success fs-6">
+                    Approved
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row mt-4">
+
+                <div class="col-md-4">
+
+                    <div class="border rounded-4 p-4 text-center h-100">
+
+                        <h6 class="text-muted mb-2">
+                            Requested Amount
+                        </h6>
+
+                        <h3 class="fw-bold text-dark">
+                            ₹{{ requested_amount }}
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="border rounded-4 p-4 text-center h-100 bg-light">
+
+                        <h6 class="text-muted mb-2">
+                            Recommended Amount
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+                            ₹{{ recommended_amount }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="border rounded-4 p-4 text-center h-100">
+
+                        <h6 class="text-muted mb-2">
+                            Loan Tenure
+                        </h6>
+
+                        <h3 class="fw-bold text-dark">
+                            {{ tenure }} Years
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mt-5">
+
+                <div class="d-flex justify-content-between mb-2">
+
+                    <h6 class="fw-semibold">
+                        Approval Percentage
+                    </h6>
+
+                    <span class="fw-bold">
+                        {{ eligibility_score }}%
+                    </span>
+
+                </div>
+
+                <div class="progress" style="height:20px; border-radius:30px;">
+
+                    <div class="progress-bar bg-success"
+                         style="width:{{ eligibility_score }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endif %}
+{% if prediction == "Eligible" %}
+<!-- ================= CREDIT SCORE ================= -->
+
+<div class="col-lg-4">
+
+    <div class="credit-card text-center h-100">
+
+        <h4 class="fw-bold">
+            Estimated Credit Score
+        </h4>
+
+        <div class="credit-circle mt-4">
+            {{ credit_score }}
+        </div>
+
+        <h4 class="mt-4 text-success fw-bold">
+            Excellent
+        </h4>
+
+        <p class="text-muted">
+            Your financial profile shows strong repayment capability.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% if prediction == "Eligible" %}
+
+<!-- ================= EMI BREAKDOWN ================= -->
+
+<div class="emi-card mt-5">
+
+    <h3>
+
+        <i class="bi bi-calculator-fill text-primary"></i>
+
+        EMI Breakdown
+
+    </h3>
+
+    <hr>
+
+    <div class="row text-center mt-4">
+
+        <div class="col-md-3">
+
+            <h6 class="text-muted">
+                Loan Amount
+            </h6>
+
+            <h4 class="fw-bold">
+                ₹{{ recommended_amount }}
+            </h4>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <h6 class="text-muted">
+                Interest Rate
+            </h6>
+
+            <h4 class="fw-bold">
+                {{ interest_rate }}%
+            </h4>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <h6 class="text-muted">
+                Tenure
+            </h6>
+
+            <h4 class="fw-bold">
+                {{ tenure }} Years
+            </h4>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <h6 class="text-muted">
+                Monthly EMI
+            </h6>
+
+            <h4 class="text-primary fw-bold">
+                ₹{{ emi }}
+            </h4>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="row text-center">
+
+        <div class="col-md-6">
+
+            <h6 class="text-muted">
+                Total Interest
+            </h6>
+
+            <h3 class="fw-bold text-danger">
+                ₹{{ total_interest }}
+            </h3>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h6 class="text-muted">
+                Total Payment
+            </h6>
+
+            <h3 class="fw-bold text-success">
+                ₹{{ total_payment }}
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+<!-- ================= RECOMMENDED BANKS ================= -->
+
+{% if prediction == "Eligible" %}
+
+<div class="mt-5">
+
+    <h3 class="section-title">
+        <i class="bi bi-bank2 text-primary"></i>
+        Recommended Banks
+    </h3>
+
+    <div class="row mt-4">
+
+        {% for bank in recommended_banks %}
+
+        <div class="col-lg-4 mb-4">
+
+            <div class="bank-card text-center h-100">
+
+                {% if bank[0] == "State Bank of India" %}
+
+                    <img src="{{ url_for('static', filename='images/Sbi.jpg') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "HDFC Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/hdfc.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "ICICI Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/ICICI.jpg') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Axis Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/axis.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Punjab National Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/pnb.jpg') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Bank of Baroda" %}
+
+                    <img src="{{ url_for('static', filename='images/baroda.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Canara Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/Canara.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Union Bank of India" %}
+
+                    <img src="{{ url_for('static', filename='images/union.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Indian Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/indianbank.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Kotak Mahindra Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/kotak.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "IDBI Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/idbi.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "IndusInd Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/indusind.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Yes Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/yesbank.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "Federal Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/federal.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% elif bank[0] == "UCO Bank" %}
+
+                    <img src="{{ url_for('static', filename='images/uco.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% else %}
+
+                    <img src="{{ url_for('static', filename='images/bank.png') }}"
+                        alt="{{ bank[0] }} Logo"
+                         class="bank-logo mb-3">
+
+                {% endif %}
+
+                <h4>{{ bank[0] }}</h4>
+
+                <p>
+                    Interest Rate :
+                    <strong>{{ bank[1] }}%</strong>
+                </p>
+
+                <p>
+                    Maximum Loan :
+                    ₹{{ "{:,.0f}".format(bank[2]) }}
+                </p>
+
+                <p>
+                    Rating :
+                    ⭐ {{ bank[3] }}/5
+                </p>
+
+                <p class="small text-muted">
+                    {{ bank[4] }}
+                </p>
+
+                <span class="badge bg-success">
+                    Recommended
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+<!-- ================= REQUIRED DOCUMENTS ================= -->
+
+{% if prediction == "Eligible" %}
+
+<div class="documents-card mt-5">
+
+    <h3>
+
+        <i class="bi bi-file-earmark-check-fill text-success"></i>
+
+        Required Documents
+
+    </h3>
+
+    <hr>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-success">
+
+                <tr>
+
+                    <th>Document</th>
+                    <th>Category</th>
+                    <th>Mandatory</th>
+                    <th>Format</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for doc in required_documents %}
+
+                <tr>
+
+                    <td>{{ doc[0] }}</td>
+
+                    <td>{{ doc[1] }}</td>
+
+                    <td>
+
+                        {% if doc[2] == "Yes" %}
+
+                            <span class="badge bg-danger">
+                                Mandatory
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                Optional
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ doc[4] }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endif %}
+<!-- ================= IMPROVEMENT SUGGESTIONS ================= -->
+
+<div class="suggestion-card mt-5">
+
+    <h3>
+
+        <i class="bi bi-lightbulb-fill text-warning"></i>
+
+        Improvement Suggestions
+
+    </h3>
+
+    <hr>
+
+    {% if prediction == "Eligible" %}
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Maintain your excellent repayment history.
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Pay EMIs on time to maintain your credit score.
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Keep sufficient emergency savings.
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Compare bank offers before final approval.
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Increase your annual income.
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Reduce existing EMI obligations.
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Increase savings and maintain bank balance.
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+            <div class="tip-box">
+                ✔ Improve repayment history before applying again.
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- ================= NEXT STEPS ================= -->
+
+<div class="next-card mt-5">
+
+    <h3>
+
+        <i class="bi bi-arrow-right-circle-fill text-success"></i>
+
+        Next Steps
+
+    </h3>
+
+    <hr>
+
+    {% if prediction == "Eligible" %}
+
+    <ol>
+
+        <li>Keep all required documents ready.</li>
+
+        <li>Visit the recommended bank.</li>
+
+        <li>Complete document verification.</li>
+
+        <li>Submit the final application.</li>
+
+        <li>Wait for bank approval.</li>
+
+    </ol>
+
+    {% else %}
+
+    <ol>
+
+        <li>Improve your financial profile.</li>
+
+        <li>Increase your income and savings.</li>
+
+        <li>Reduce your debt-to-income ratio.</li>
+
+        <li>Maintain a good repayment history.</li>
+
+        <li>Apply again after improving eligibility.</li>
+
+    </ol>
+
+    {% endif %}
+
+</div>
+
+<!-- ================= ACTION BUTTONS ================= -->
+
+<div class="text-center mt-5 mb-5">
+    <a href="{{ url_for('download_report') }}" class="btn btn-primary btn-lg px-5 me-3">
+
+        <i class="bi bi-download"></i>
+
+        Download PDF
+
+    </a>
+    <a href="/loan-types" class="btn btn-success btn-lg px-5 me-3">
+
+        <i class="bi bi-arrow-repeat"></i>
+
+        Check Another Loan
+
+    </a>
+
+    <a href="/dashboard" class="btn btn-outline-primary btn-lg px-5">
+
+        <i class="bi bi-house-door-fill"></i>
+
+        Dashboard
+
+    </a>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="text-center">
+
+        <h5>
+
+            LoanChecker
+
+        </h5>
+
+        <p>
+
+            AI Powered Personalized Loan Eligibility Checker
+
+        </p>
+
+        <p>
+
+            © 2026 All Rights Reserved
+
+        </p>
+
+    </div>
+
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

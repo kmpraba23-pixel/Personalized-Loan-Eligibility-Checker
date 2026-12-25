@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanChecker | {{ 'Add' if mode == 'add' else 'Edit' }} Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background: #f4f7fb; font-family: 'Segoe UI', sans-serif; }
+        .sidebar { width: 250px; position: fixed; top: 0; left: 0; bottom: 0; background: linear-gradient(180deg, #061b55 0%, #0b2e6e 100%); color: white; padding: 25px 18px; }
+        .logo { color: white; font-weight: 800; letter-spacing: -1px; }
+        .sidebar a { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.82); text-decoration: none; padding: 12px 14px; border-radius: 10px; margin-bottom: 8px; font-weight: 500; }
+        .sidebar a.active, .sidebar a:hover { background: rgba(255,255,255,0.1); color: white; }
+        .main-content { margin-left: 250px; padding: 28px; }
+        .dashboard-header, .admin-page { background: white; border-radius: 16px; box-shadow: 0 6px 22px rgba(15, 38, 81, 0.08); }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding: 22px 24px; }
+        .dashboard-header h2 { margin: 0; font-weight: 800; color: #12284b; }
+        .admin-page { padding: 24px; max-width: 980px; }
+        @media (max-width: 992px) { .sidebar { width: 100%; position: relative; } .main-content { margin-left: 0; padding: 20px; } .dashboard-header { gap: 15px; flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="text-center mb-5">
+            <h3 class="logo"><i class="bi bi-bank2"></i> LoanChecker</h3>
+            <small class="text-white-50">Admin Panel</small>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+        <a href="{{ url_for('admin_users') }}"><i class="bi bi-people-fill"></i> Users</a>
+        <a href="{{ url_for('admin_applications') }}"><i class="bi bi-file-earmark-text-fill"></i> Loan Applications</a>
+        <a href="{{ url_for('admin_banks') }}"><i class="bi bi-bank2"></i> Banks</a>
+        <a href="{{ url_for('admin_documents') }}" class="active"><i class="bi bi-folder-check"></i> Documents</a>
+        <a href="{{ url_for('admin_analytics') }}"><i class="bi bi-bar-chart-fill"></i> Analytics</a>
+        <a href="{{ url_for('admin_profile') }}"><i class="bi bi-person-circle"></i> Admin Profile</a>
+        <a href="{{ url_for('admin_settings') }}"><i class="bi bi-gear-fill"></i> Admin Settings</a>
+        <a href="{{ url_for('admin_logout') }}" class="mt-4"><i class="bi bi-box-arrow-left"></i> Logout</a>
+    </div>
+
+    <div class="main-content">
+        <div class="dashboard-header">
+            <div>
+                <h2>{{ 'Add New Document' if mode == 'add' else 'Edit Document' }}</h2>
+                <p class="mb-0 text-muted">Manage loan document requirements</p>
+            </div>
+            <a href="{{ url_for('admin_documents') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+        </div>
+
+        <div class="admin-page">
+            <form method="POST" action="{% if mode == 'add' %}{{ url_for('admin_add_document') }}{% else %}{{ url_for('admin_edit_document', document_id=document.id) }}{% endif %}">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Loan Type</label>
+                        <select name="loan_type" class="form-select" required>
+                            <option value="">Select Loan Type</option>
+                            {% for loan_type in ['Personal', 'Home', 'Vehicle', 'Education', 'Agriculture'] %}
+                                <option value="{{ loan_type }}" {% if document and document.loan_type == loan_type %}selected{% endif %}>{{ loan_type }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Document Name</label>
+                        <input type="text" name="document_name" class="form-control" value="{{ document.document_name if document else '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Category</label>
+                        <input type="text" name="document_category" class="form-control" value="{{ document.document_category if document else '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mandatory Status</label>
+                        <select name="mandatory" class="form-select" required>
+                            <option value="Yes" {% if document and document.mandatory == 'Yes' %}selected{% endif %}>Mandatory</option>
+                            <option value="No" {% if not document or document.mandatory != 'Yes' %}selected{% endif %}>Optional</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Accepted File Format</label>
+                        <input type="text" name="format_accepted" class="form-control" placeholder="PDF, JPG, PNG" value="{{ document.format_accepted if document else '' }}">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea name="description" class="form-control" rows="4">{{ document.description if document else '' }}</textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> {{ 'Add Document' if mode == 'add' else 'Save Changes' }}</button>
+                        <a href="{{ url_for('admin_documents') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

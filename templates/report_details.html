@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Report Details | LoanChecker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .report-details-page { max-width: 1100px; margin: 0 auto; }
+        .details-card { background: #fff; border: 1px solid #e5ebf5; border-radius: 16px; padding: 28px; box-shadow: 0 8px 25px rgba(24,55,100,.06); }
+        .detail-section { border-top: 1px solid #edf1f7; margin-top: 24px; padding-top: 22px; }
+        .detail-section h4 { color: #102a5c; font-size: 17px; font-weight: 700; margin-bottom: 16px; }
+        .detail-item { background: #f8faff; border: 1px solid #e3eaf5; border-radius: 10px; padding: 13px 15px; height: 100%; }
+        .detail-label { display: block; color: #7b8798; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+        .detail-value { color: #172b4d; font-weight: 600; word-break: break-word; }
+        .status-eligible { color: #15803d; background: #dcfce7; border: 1px solid #bbf7d0; }
+        .status-not-eligible { color: #b91c1c; background: #fee2e2; border: 1px solid #fecaca; }
+        .status-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .document-table th, .document-table td { vertical-align: middle; }
+    </style>
+</head>
+<body class="dashboard-body">
+<div class="d-flex">
+    <div class="sidebar">
+        <div class="text-center mb-5"><h3 class="logo"><i class="bi bi-bank2"></i> LoanChecker</h3></div>
+        <a href="{{ url_for('dashboard') }}"><i class="bi bi-house-door-fill"></i> Dashboard</a>
+        <a href="{{ url_for('loan_types') }}"><i class="bi bi-plus-circle-fill"></i> New Loan</a>
+        <a href="{{ url_for('loan_history') }}"><i class="bi bi-clock-history"></i> Loan History</a>
+        <a href="{{ url_for('reports') }}" class="active"><i class="bi bi-file-earmark-pdf-fill"></i> Reports</a>
+        <a href="{{ url_for('profile') }}"><i class="bi bi-person-circle"></i> Profile</a>
+        <a href="{{ url_for('logout') }}" class="mt-4"><i class="bi bi-box-arrow-left"></i> Logout</a>
+    </div>
+
+    <div class="main-content">
+        <div class="report-details-page">
+            <div class="d-flex justify-content-between align-items-center mb-4 gap-3 flex-wrap">
+                <div>
+                    <h2 class="fw-bold text-primary mb-1">Loan Eligibility Report</h2>
+                    <p class="text-muted mb-0">Application #{{ report.id }}</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('reports') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Reports</a>
+                    <a href="{{ url_for('download_report', report_id=report.id) }}" class="btn btn-primary"><i class="bi bi-download me-1"></i>Download PDF</a>
+                </div>
+            </div>
+
+            <div class="details-card">
+                <div class="detail-section mt-0 pt-0 border-0">
+                    <h4><i class="bi bi-person-fill me-2"></i>Applicant Details</h4>
+                    <div class="row g-3">
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Applicant Name</span><span class="detail-value">{{ report.full_name or "Not available" }}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">{{ report.email or "Not available" }}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Mobile Number</span><span class="detail-value">{{ report.mobile or "Not available" }}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Loan Type</span><span class="detail-value">{{ report.loan_type or "Not available" }}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Application Date</span><span class="detail-value">{{ report.application_date or "Not available" }}</span></div></div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4><i class="bi bi-bar-chart-fill me-2"></i>Eligibility Summary</h4>
+                    <div class="row g-3">
+                        <div class="col-md-3"><div class="detail-item"><span class="detail-label">Status</span>{% if report.status|lower == 'eligible' %}<span class="status-badge status-eligible">Eligible</span>{% elif report.status|lower == 'not eligible' %}<span class="status-badge status-not-eligible">Not Eligible</span>{% else %}<span class="badge bg-warning text-dark">{{ report.status or 'Pending' }}</span>{% endif %}</div></div>
+                        <div class="col-md-3"><div class="detail-item"><span class="detail-label">Eligibility Score</span><span class="detail-value">{{ report.eligibility_score if report.eligibility_score is not none else "Not available" }}{% if report.eligibility_score is not none %}%{% endif %}</span></div></div>
+                        <div class="col-md-3"><div class="detail-item"><span class="detail-label">Estimated Credit Score</span><span class="detail-value">{{ report.credit_score or "Not available" }}</span></div></div>
+                        <div class="col-md-3"><div class="detail-item"><span class="detail-label">Risk Level</span><span class="detail-value">{{ report.risk_level or "Not available" }}</span></div></div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4><i class="bi bi-cash-stack me-2"></i>Financial Details</h4>
+                    <div class="row g-3">
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Requested Loan Amount</span><span class="detail-value">{% if report.requested_amount is not none %}₹{{ "{:,.2f}".format(report.requested_amount|float) }}{% else %}Not available{% endif %}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Recommended Loan Amount</span><span class="detail-value">{% if report.recommended_amount is not none %}₹{{ "{:,.2f}".format(report.recommended_amount|float) }}{% else %}Not available{% endif %}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Interest Rate</span><span class="detail-value">{{ report.interest_rate if report.interest_rate is not none else "Not available" }}{% if report.interest_rate is not none %}%{% endif %}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Loan Tenure</span><span class="detail-value">{{ report.tenure if report.tenure is not none else "Not available" }}{% if report.tenure is not none %} Years{% endif %}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Monthly EMI</span><span class="detail-value">{% if report.emi is not none %}₹{{ "{:,.2f}".format(report.emi|float) }}{% else %}Not available{% endif %}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Total Interest</span><span class="detail-value">{% if report.total_interest is not none %}₹{{ "{:,.2f}".format(report.total_interest|float) }}{% else %}Not available{% endif %}</span></div></div>
+                        <div class="col-md-4"><div class="detail-item"><span class="detail-label">Total Payment</span><span class="detail-value">{% if report.total_payment is not none %}₹{{ "{:,.2f}".format(report.total_payment|float) }}{% else %}Not available{% endif %}</span></div></div>
+                    </div>
+                </div>
+
+                {% if report.recommended_banks %}
+                <div class="detail-section">
+                    <h4><i class="bi bi-bank2 me-2"></i>Recommended Banks</h4>
+                    <div class="table-responsive"><table class="table table-bordered document-table"><thead class="table-light"><tr><th>Bank</th><th>Interest Rate</th><th>Rating</th><th>Details</th></tr></thead><tbody>{% for bank in report.recommended_banks %}<tr><td>{{ bank[0] }}</td><td>{{ bank[1] }}%</td><td>{{ bank[3] }}</td><td>{{ bank[4] }}</td></tr>{% endfor %}</tbody></table></div>
+                </div>
+                {% endif %}
+
+                <div class="detail-section">
+                    <h4><i class="bi bi-file-earmark-text-fill me-2"></i>Required Documents</h4>
+                    {% if report.required_documents %}<div class="table-responsive"><table class="table table-bordered document-table"><thead class="table-light"><tr><th>Document</th><th>Category</th><th>Mandatory</th><th>Format</th></tr></thead><tbody>{% for document in report.required_documents %}<tr><td>{{ document[0] }}</td><td>{{ document[1] }}</td><td>{{ document[2] }}</td><td>{{ document[4] }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="text-muted mb-0">No required documents are available for this loan type.</p>{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

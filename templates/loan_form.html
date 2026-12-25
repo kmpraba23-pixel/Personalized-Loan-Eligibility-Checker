@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ loan_type|capitalize }} Loan Application</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-light">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="/dashboard">
+            <i class="bi bi-bank2"></i>
+            LoanChecker
+        </a>
+        <div class="ms-auto">
+            <a href="/dashboard" class="btn btn-light me-2"><i class="bi bi-house-door-fill"></i> Dashboard</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<section class="py-4 bg-primary text-white">
+    <div class="container">
+        <h2 class="fw-bold">{{ loan_type|capitalize }} Loan Application</h2>
+        <p class="mb-0">Fill in the details below to check your loan eligibility.</p>
+    </div>
+</section>
+
+<div class="container my-5">
+{% with messages = get_flashed_messages(category_filter=["loan_error"]) %}
+    {% if messages %}
+    <div class="alert alert-danger" role="alert">{{ messages[0] }}</div>
+    {% endif %}
+{% endwith %}
+<form action="{{ url_for('check_loan') }}" method="POST">
+<input type="hidden" name="loan_type" value="{{ loan_type }}">
+
+{% if loan_type != "education" %}
+
+<!-- ================= Personal Information ================= -->
+<div class="card shadow border-0 rounded-4 mb-4">
+<div class="card-header bg-primary text-white"><h4 class="mb-0"><i class="bi bi-person-circle"></i> Personal Information</h4></div>
+<div class="card-body"><div class="row g-4">
+<div class="col-md-6"><label class="form-label">Full Name</label><input type="text" class="form-control" name="full_name" value="{{ user[0] }}" readonly></div>
+<div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" name="email" value="{{ user[1] }}" readonly></div>
+<div class="col-md-6"><label class="form-label">Mobile Number</label><input type="text" class="form-control" name="mobile" value="{{ user[2] }}" readonly></div>
+<div class="col-md-6"><label class="form-label">Age</label><input type="number" class="form-control" name="age" placeholder="Enter your age" required></div>
+<div class="col-md-6"><label class="form-label">Gender</label><select class="form-select" name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="col-md-6"><label class="form-label">Marital Status</label><select class="form-select" name="marital_status" required><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+<div class="col-md-6"><label class="form-label">Education</label><select class="form-select" name="education" required><option value="">Select</option><option>Graduate</option><option>Not Graduate</option></select></div>
+<div class="col-12"><label class="form-label">Address</label><textarea class="form-control" name="address" rows="3" readonly>{{ user[3] }}</textarea></div>
+</div></div></div>
+
+<!-- ================= Employment Details ================= -->
+<div class="card shadow border-0 rounded-4 mb-4">
+<div class="card-header bg-success text-white"><h4 class="mb-0"><i class="bi bi-briefcase-fill"></i> Employment Details</h4></div>
+<div class="card-body"><div class="row g-4">
+<div class="col-md-6"><label class="form-label">Employment Status</label><select class="form-select" name="employment_status" required><option value="">Select Employment Status</option><option>Salaried</option><option>Self Employed</option><option>Business</option><option>Government Employee</option><option>Retired</option><option>Unemployed</option></select></div>
+<div class="col-md-6"><label class="form-label">Occupation</label><input type="text" class="form-control" name="occupation" placeholder="Software Engineer"></div>
+<div class="col-md-6"><label class="form-label">Company Name</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="company_name"
+                    placeholder="ABC Technologies Pvt Ltd">
+
+            </div>
+
+            <!-- Employer Type -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Employer Type
+
+                </label>
+
+                <select class="form-select"
+                        name="employer_type">
+
+                    <option value="">Select Employer Type</option>
+
+                    <option>Private</option>
+
+                    <option>Government</option>
+
+                    <option>Public Sector</option>
+
+                    <option>MNC</option>
+
+                    <option>Own Business</option>
+
+                </select>
+
+            </div>
+
+            <!-- Work Experience -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Work Experience (Years)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="work_experience"
+                    min="0"
+                    max="50"
+                    placeholder="3"
+                    required>
+
+            </div>
+
+            <!-- Monthly Income -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Monthly Income (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="monthly_income"
+                    placeholder="65000"
+                    required>
+
+            </div>
+
+            <!-- Annual Income -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Annual Income (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="annual_income"
+                    placeholder="780000"
+                    required>
+
+            </div>
+
+            <!-- Salary Account Bank -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Salary Account Bank
+
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="salary_bank"
+                    placeholder="State Bank of India">
+
+            </div>
+
+            <!-- Salary Credit Date -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Salary Credit Date
+
+                </label>
+
+                <input
+                    type="date"
+                    class="form-control"
+                    name="salary_date">
+
+            </div>
+
+            <!-- Income Proof -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Income Proof Available
+
+                </label>
+
+                <select class="form-select"
+                        name="income_proof">
+
+                    <option value="">Select</option>
+
+                    <option>Yes</option>
+
+                    <option>No</option>
+
+                </select>
+
+            </div>
+
+            <!-- Employment Type -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Employment Nature
+
+                </label>
+
+                <select class="form-select"
+                        name="employment_nature">
+
+                    <option value="">Select</option>
+
+                    <option>Salaried</option>
+                    <option>Business</option>
+                    <option>Self Employed</option>
+                    <option>Farmer</option>
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= Financial Details ================= -->
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+    <div class="card-header bg-warning">
+
+        <h4 class="mb-0 text-dark">
+
+            <i class="bi bi-wallet2"></i>
+
+            Financial Details
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-4">
+
+            <!-- Existing EMI -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Existing EMI (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="existing_emi"
+                    placeholder="8000"
+                    required>
+
+            </div>
+
+            <!-- Monthly Expenses -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Monthly Expenses (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="monthly_expenses"
+                    placeholder="20000"
+                    required>
+
+            </div>
+
+            <!-- Savings -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Total Savings (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="savings"
+                    placeholder="350000"
+                    required>
+
+            </div>
+
+            <!-- Bank Balance -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Current Bank Balance (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="bank_balance"
+                    placeholder="225000"
+                    required>
+
+            </div>
+
+            <!-- Other Income -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Other Monthly Income (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="other_income"
+                    placeholder="5000">
+
+            </div>
+
+            <!-- Existing Loans -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Existing Loan
+
+                </label>
+
+                <select
+                    class="form-select"
+                    name="existing_loan">
+
+                    <option value="">Select</option>
+
+                    <option>No</option>
+
+                    <option>Home Loan</option>
+
+                    <option>Personal Loan</option>
+
+                    <option>Vehicle Loan</option>
+
+                    <option>Education Loan</option>
+
+                    <option>Gold Loan</option>
+
+                </select>
+
+            </div>
+
+            <!-- Income Tax -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Income Tax Filed
+
+                </label>
+
+                <select
+                    class="form-select"
+                    name="income_tax">
+
+                    <option value="">Select</option>
+
+                    <option>Yes</option>
+
+                    <option>No</option>
+
+                </select>
+
+            </div>
+
+            <!-- Dependents -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Number of Dependents
+
+                </label>
+
+                <select class="form-select" name="dependents" required>
+                    <option value="">Select</option>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3+">3+</option>
+                </select>
+
+            </div>
+
+            <!-- Own House -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Do you own a house?
+
+                </label>
+
+                <select
+                    class="form-select"
+                    name="own_house">
+
+                    <option value="">Select</option>
+
+                    <option>Yes</option>
+
+                    <option>No</option>
+
+                </select>
+
+            </div>
+
+            <!-- Own Vehicle -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Do you own a vehicle?
+
+                </label>
+
+                <select
+                    class="form-select"
+                    name="own_vehicle">
+
+                    <option value="">Select</option>
+
+                    <option>Yes</option>
+
+                    <option>No</option>
+
+                </select>
+
+            </div>
+
+            <!-- PAN Number -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    PAN Number
+
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="pan_number"
+                    placeholder="ABCDE1234F"
+                    maxlength="10">
+
+            </div>
+
+            <!-- Aadhaar Number -->
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Aadhaar Number
+
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="aadhaar_number"
+                    placeholder="1234 5678 9012"
+                    maxlength="14">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ==========================================================
+                    LOAN SPECIFIC DETAILS
+=========================================================== -->
+
+{% endif %}
+
+{% if loan_type == "home" %}
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+    <div class="card-header bg-danger text-white">
+
+        <h4 class="mb-0">
+
+            <i class="bi bi-house-door-fill"></i>
+
+            Home Loan Details
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label class="form-label">Property Value (₹)</label>
+                <input type="number"
+                       class="form-control"
+                       name="property_value"
+                       placeholder="4500000"
+                       required>
+            </div>
+            <div class="col-md-6">
+
+    <label class="form-label">
+
+        Property Area
+
+    </label>
+
+    <select class="form-select"
+            name="property_area">
+
+        <option value="">Select</option>
+
+        <option>Urban</option>
+
+        <option>Semiurban</option>
+
+        <option>Rural</option>
+
+    </select>
+
+</div>
+
+            <div class="col-md-6">
+                <label class="form-label">Down Payment (₹)</label>
+                <input type="number"
+                       class="form-control"
+                       name="down_payment"
+                       placeholder="900000"
+                       required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Loan Amount Required (₹)</label>
+                <input type="number"
+                       class="form-control"
+                       name="loan_amount"
+                       placeholder="3600000"
+                       required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Loan Tenure (Years)</label>
+                <select class="form-select"
+                        name="loan_tenure"
+                        required>
+
+                    <option>5</option>
+                    <option>10</option>
+                    <option>15</option>
+                    <option selected>20</option>
+                    <option>25</option>
+                    <option>30</option>
+
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Property Type</label>
+
+                <select class="form-select"
+                        name="property_type">
+
+                    <option>Apartment</option>
+                    <option>Independent House</option>
+                    <option>Villa</option>
+                    <option>Plot + Construction</option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Property Location
+
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       name="property_location"
+                       placeholder="Anna Nagar, Chennai">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Construction Status
+
+                </label>
+
+                <select class="form-select"
+                        name="construction_status">
+
+                    <option>Ready to Move</option>
+                    <option>Under Construction</option>
+                    <option>Construction Started</option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Purpose of Loan
+
+                </label>
+
+                <select class="form-select"
+                        name="loan_purpose">
+
+                    <option>Purchase New House</option>
+                    <option>House Construction</option>
+                    <option>Home Renovation</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% elif loan_type == "personal" %}
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-header bg-info text-white">
+
+<h4>
+
+<i class="bi bi-person-fill"></i>
+
+Personal Loan Details
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<label>Loan Amount (₹)</label>
+
+<input
+type="number"
+class="form-control"
+name="loan_amount"
+required>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Purpose of Loan</label>
+
+<select class="form-select"
+name="loan_purpose">
+
+<option>Medical</option>
+
+<option>Wedding</option>
+
+<option>Travel</option>
+
+<option>Business</option>
+
+<option>Emergency</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Loan Tenure</label>
+
+<select class="form-select"
+name="loan_tenure">
+
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% elif loan_type == "vehicle" %}
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-header bg-warning">
+
+<h4>
+
+<i class="bi bi-car-front-fill"></i>
+
+Vehicle Loan Details
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<label>Vehicle Type</label>
+
+<select class="form-select"
+name="vehicle_type">
+
+<option>Car</option>
+
+<option>Bike</option>
+
+<option>Commercial Vehicle</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Vehicle Price (₹)</label>
+
+<input
+type="number"
+class="form-control"
+name="vehicle_price">
+
+</div>
+
+<div class="col-md-6">
+
+<label>Loan Amount (₹)</label>
+
+<input
+type="number"
+class="form-control"
+name="loan_amount">
+
+</div>
+
+
+<div class="col-md-6">
+
+<label>Down Payment (₹)</label>
+
+<input
+type="number"
+class="form-control"
+name="down_payment">
+
+</div>
+<div class="col-md-6">
+
+    <label class="form-label">
+        Loan Tenure (Years)
+    </label>
+
+    <select class="form-select"
+            name="loan_tenure"
+            required>
+
+        <option value="">Select Tenure</option>
+        <option value="1">1 Year</option>
+        <option value="2">2 Years</option>
+        <option value="3">3 Years</option>
+        <option value="4">4 Years</option>
+        <option value="5">5 Years</option>
+        <option value="6">6 Years</option>
+        <option value="7">7 Years</option>
+
+    </select>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% elif loan_type == "education" %}
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+<i class="bi bi-mortarboard-fill"></i>
+
+Student Personal Information
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<label>Full Name</label>
+
+<input type="text" class="form-control" name="full_name" value="{{ user[0] }}" readonly>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Email</label>
+
+<input type="email" class="form-control" name="email" value="{{ user[1] }}" readonly>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Mobile Number</label>
+
+<input type="text" class="form-control" name="mobile" value="{{ user[2] }}" readonly>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Age</label>
+
+<input type="number" class="form-control" name="age" min="16" max="100" required>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Gender</label>
+
+<select class="form-select" name="gender" required>
+    <option value="">Select</option>
+    <option>Male</option>
+    <option>Female</option>
+</select>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Marital Status</label>
+
+<select class="form-select" name="marital_status" required>
+    <option value="">Select</option>
+    <option>Single</option>
+    <option>Married</option>
+    <option>Divorced</option>
+    <option>Widowed</option>
+</select>
+
+</div>
+
+<div class="col-12">
+
+<label>Address</label>
+
+<textarea class="form-control" name="address" rows="3" readonly>{{ user[3] }}</textarea>
+
+</div>
+
+<div class="col-md-6">
+
+<label>PAN Number</label>
+
+<input type="text" class="form-control" name="pan_number" maxlength="10" pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]" placeholder="ABCDE1234F">
+
+</div>
+
+<div class="col-md-6">
+
+<label>Aadhaar Number</label>
+
+<input type="text" class="form-control" name="aadhaar_number" maxlength="12" pattern="[0-9]{12}" placeholder="123456789012">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-header bg-info text-white">
+    <h4 class="mb-0"><i class="bi bi-book-fill"></i> Academic / Education Details</h4>
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<label>Current Education Level</label>
+<select class="form-select" name="education_level" required>
+    <option value="">Select</option>
+    <option>Higher Secondary</option>
+    <option>Undergraduate</option>
+    <option>Postgraduate</option>
+    <option>Diploma</option>
+    <option>Professional Course</option>
+    <option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label>Course Name</label>
+<input type="text" class="form-control" name="course_name" required>
+</div>
+
+<div class="col-md-6">
+<label>Institution Name</label>
+<input type="text" class="form-control" name="institution_name" required>
+</div>
+
+<div class="col-md-6">
+<label>Institution Type</label>
+<select class="form-select" name="institution_type" required>
+    <option value="">Select</option>
+    <option>Government</option>
+    <option>Private</option>
+    <option>Government Aided</option>
+    <option>Deemed University</option>
+    <option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label>Course Duration (Years)</label>
+<input type="number" class="form-control" name="course_duration" min="1" max="15" step="1" required>
+</div>
+
+<div class="col-md-6">
+<label>Total Course Fee (₹)</label>
+<input type="number" class="form-control" name="course_fee" min="0" step="0.01" required>
+</div>
+
+<div class="col-md-6">
+<label>Scholarship Amount (₹)</label>
+<input type="number" class="form-control" name="scholarship_amount" min="0" step="0.01" value="0">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-header bg-secondary text-white">
+    <h4 class="mb-0"><i class="bi bi-cash-stack"></i> Loan Details</h4>
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<label>Loan Amount Required (₹)</label>
+<input type="number" class="form-control" name="loan_amount" min="1" step="0.01" required>
+</div>
+
+<div class="col-md-6">
+<label>Loan Tenure (Years)</label>
+<select class="form-select" name="loan_tenure" required>
+    <option value="">Select Tenure</option>
+    <option value="1">1 Year</option>
+    <option value="2">2 Years</option>
+    <option value="3">3 Years</option>
+    <option value="4">4 Years</option>
+    <option value="5">5 Years</option>
+    <option value="6">6 Years</option>
+    <option value="7">7 Years</option>
+</select>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-header bg-success text-white">
+    <h4 class="mb-0"><i class="bi bi-people-fill"></i> Parent / Guardian / Co-applicant Details</h4>
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<label>Parent/Guardian Name</label>
+<input type="text" class="form-control" name="parent_guardian_name" required>
+</div>
+
+<div class="col-md-6">
+<label>Relationship with Student</label>
+<select class="form-select" name="guardian_relationship" required>
+    <option value="">Select</option>
+    <option>Father</option>
+    <option>Mother</option>
+    <option>Guardian</option>
+    <option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label>Employment Status</label>
+<select class="form-select" name="guardian_employment_status" required>
+    <option value="">Select</option>
+    <option>Salaried</option>
+    <option>Self Employed</option>
+    <option>Business</option>
+    <option>Government Employee</option>
+    <option>Retired</option>
+    <option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label>Occupation</label>
+<input type="text" class="form-control" name="guardian_occupation" required>
+</div>
+
+<div class="col-md-6">
+<label>Monthly Income (₹)</label>
+<input type="number" class="form-control" name="guardian_monthly_income" min="0" step="0.01" required>
+</div>
+
+<div class="col-md-6">
+<label>Annual Income (₹)</label>
+<input type="number" class="form-control" name="guardian_annual_income" min="0" step="0.01" required>
+</div>
+
+<div class="col-md-6">
+<label>Existing EMI (₹)</label>
+<input type="number" class="form-control" name="guardian_existing_emi" min="0" step="0.01" value="0">
+</div>
+
+<div class="col-md-6">
+<label>Existing Loans</label>
+<select class="form-select" name="guardian_existing_loans" required>
+    <option value="">Select</option>
+    <option>No Existing Loan</option>
+    <option>Home Loan</option>
+    <option>Personal Loan</option>
+    <option>Vehicle Loan</option>
+    <option>Education Loan</option>
+    <option>Gold Loan</option>
+    <option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label>Total Savings (₹)</label>
+<input type="number" class="form-control" name="guardian_savings" min="0" step="0.01" value="0">
+</div>
+
+<div class="col-md-6">
+<label>Income Tax Filed</label>
+<select class="form-select" name="guardian_income_tax_filed" required>
+    <option value="">Select</option>
+    <option>Yes</option>
+    <option>No</option>
+</select>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% elif loan_type == "agriculture" %}
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+<i class="bi bi-tree-fill"></i>
+
+Agriculture Loan Details
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<label>Land Area (Acres)</label>
+
+<input
+type="number"
+class="form-control"
+name="land_area">
+
+</div>
+
+<div class="col-md-6">
+
+<label>Crop Type</label>
+
+<input
+type="text"
+class="form-control"
+name="crop_type">
+
+</div>
+
+<div class="col-md-6">
+
+<label>Loan Amount (₹)</label>
+
+<input
+type="number"
+class="form-control"
+name="loan_amount">
+
+</div>
+
+<div class="col-md-6">
+
+    <label class="form-label">
+        Loan Tenure (Years)
+    </label>
+
+    <select class="form-select"
+            name="loan_tenure">
+
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+        <option>7</option>
+
+    </select>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Purpose</label>
+
+<select class="form-select"
+name="purpose">
+
+<option>Crop Loan</option>
+
+<option>Equipment Purchase</option>
+
+<option>Irrigation</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+<!-- ================= DECLARATION ================= -->
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+    <div class="card-body">
+
+        <div class="form-check">
+
+            <input class="form-check-input"
+                   type="checkbox"
+                   id="declaration"
+                   required>
+
+            <label class="form-check-label" for="declaration">
+
+                I hereby declare that the information provided is true and
+                correct to the best of my knowledge. I understand that
+                LoanChecker only estimates loan eligibility and does not
+                guarantee loan approval.
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= BUTTONS ================= -->
+
+<div class="text-center mb-5">
+
+    <button type="submit"
+            class="btn btn-primary btn-lg px-5 me-3">
+
+        <i class="bi bi-search"></i>
+
+        Check Eligibility
+
+    </button>
+
+    <button type="reset"
+            class="btn btn-warning btn-lg px-5 me-3">
+
+        <i class="bi bi-arrow-clockwise"></i>
+
+        Reset Form
+
+    </button>
+
+    <a href="{{ url_for('loan_types') }}"
+       class="btn btn-secondary btn-lg px-5">
+
+        <i class="bi bi-arrow-left-circle"></i>
+
+        Back
+
+    </a>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-primary text-white py-4 mt-5">
+
+    <div class="container text-center">
+
+        <h5 class="fw-bold">
+
+            <i class="bi bi-bank2"></i>
+
+            LoanChecker
+
+        </h5>
+
+        <p class="mb-1">
+
+            Personalized Loan Eligibility Checker
+
+        </p>
+
+        <small>
+
+            © 2026 LoanChecker. All Rights Reserved.
+
+        </small>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+

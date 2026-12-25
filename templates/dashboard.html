@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Loan Eligibility Checker</title>
+
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+
+    <!-- Custom CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <style>
+
+        /* =========================================
+           DASHBOARD CONTENT
+        ========================================== */
+
+        .dashboard-main {
+            width: 100%;
+        }
+
+
+        /* =========================================
+           QUICK ACTIONS
+        ========================================== */
+
+        .quick-actions-card,
+        .current-status-card {
+            height: 100%;
+        }
+
+
+        .action-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            width: 100%;
+
+            padding: 17px 18px;
+
+            text-decoration: none;
+
+            background: #ffffff;
+
+            border: 1px solid #e5eaf2;
+
+            border-radius: 12px;
+
+            color: #243b5a;
+
+            font-weight: 600;
+
+            transition: 0.25s ease;
+        }
+
+
+        .action-card:hover {
+
+            background: #f3f7ff;
+
+            border-color: #1468ff;
+
+            color: #1468ff;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 6px 18px rgba(20, 104, 255, 0.10);
+
+        }
+
+
+        .action-card i {
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #edf4ff;
+
+            color: #1468ff;
+
+            font-size: 18px;
+
+        }
+
+
+        /* =========================================
+           CURRENT STATUS
+        ========================================== */
+
+        .status-box {
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            background: #f7faff;
+
+            border: 1px solid #cfe0ff;
+
+            height: 100%;
+
+        }
+
+
+        .status-title {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #17345f;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .status-list {
+
+            list-style: none;
+
+            padding: 0;
+
+            margin: 0;
+
+        }
+
+
+        .status-list li {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 7px 0;
+
+            font-size: 14px;
+
+            color: #4b5f7a;
+
+        }
+
+
+        .status-list li i {
+
+            color: #1468ff;
+
+        }
+
+
+        .status-value {
+
+            font-weight: 700;
+
+            color: #17345f;
+
+        }
+
+
+        /* =========================================
+           FINANCIAL TIPS
+        ========================================== */
+
+        .tips-card {
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            background: linear-gradient(
+                135deg,
+                #ffffff,
+                #f5f9ff
+            );
+
+            border: 1px solid #e1eaf5;
+
+            box-shadow:
+                0 8px 25px rgba(25, 55, 100, 0.06);
+
+        }
+
+
+        .tips-list {
+
+            list-style: none;
+
+            padding: 0;
+
+            margin: 0;
+
+        }
+
+
+        .tips-list li {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+
+            color: #53657d;
+
+            font-size: 14px;
+
+        }
+
+
+        .tips-list li i {
+
+            color: #198754;
+
+            font-size: 17px;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 768px) {
+
+            .dashboard-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<div class="d-flex">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <div class="sidebar">
+
+
+        <div class="text-center mb-5">
+
+            <h3 class="logo">
+
+                <i class="bi bi-bank2"></i>
+
+                LoanChecker
+
+            </h3>
+
+        </div>
+
+
+        <a href="{{ url_for('dashboard') }}" class="active">
+
+            <i class="bi bi-house-door-fill"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for('loan_types') }}">
+
+            <i class="bi bi-plus-circle-fill"></i>
+
+            New Loan
+
+        </a>
+
+
+        <a href="{{ url_for('loan_history') }}">
+
+            <i class="bi bi-clock-history"></i>
+
+            Loan History
+
+        </a>
+
+
+        <a href="{{ url_for('emi_calculator') }}">
+
+            <i class="bi bi-calculator-fill"></i>
+
+            EMI Calculator
+
+        </a>
+
+
+        <a href="{{ url_for('reports') }}">
+
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+
+            Reports
+
+        </a>
+
+
+        <a href="{{ url_for('profile') }}">
+
+            <i class="bi bi-person-circle"></i>
+
+            Profile
+
+        </a>
+
+
+        <a href="{{ url_for('settings') }}">
+
+            <i class="bi bi-gear-fill"></i>
+
+            Settings
+
+        </a>
+
+
+    </div>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <div class="main-content dashboard-main">
+
+
+        <!-- =========================================
+             HEADER
+        ========================================== -->
+
+        <div class="dashboard-header">
+
+
+            <div>
+
+                <h2>
+
+                    Welcome Back, {{ full_name }} 👋
+
+                </h2>
+
+
+                <p>
+
+                    Manage all your loan eligibility activities from one place.
+
+                </p>
+
+            </div>
+
+
+            <div class="d-flex align-items-center">
+
+
+                <!-- Settings -->
+
+                <a
+                    href="{{ url_for('settings') }}"
+                    class="btn btn-light me-2"
+                    title="Settings">
+
+                    <i class="bi bi-gear-fill"></i>
+
+                </a>
+
+
+                <!-- Logout -->
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="btn btn-danger">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Logout
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================================
+             WELCOME CARD
+        ========================================== -->
+
+        <div class="welcome-card">
+
+
+            <div class="row align-items-center">
+
+
+                <div class="col-lg-8">
+
+
+                    <span class="hero-badge">
+
+                        🚀 PERSONALIZED LOAN ELIGIBILITY CHECKER
+
+                    </span>
+
+
+                    <h1 class="hero-title">
+
+                        Get Started With Your First Loan Check
+
+                    </h1>
+
+
+                    <p class="hero-text">
+
+                        Complete one quick application and instantly receive
+                        your eligibility score, recommended loan amount,
+                        EMI calculation, bank recommendation,
+                        risk analysis and downloadable report.
+
+                    </p>
+
+
+                    <div class="hero-features">
+
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Eligibility Score
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            EMI Calculator
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Best Bank Recommendation
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Risk Analysis
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Improvement Suggestions
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Download PDF Report
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        href="{{ url_for('loan_types') }}"
+                        class="btn hero-btn">
+
+                        <i class="bi bi-play-circle-fill"></i>
+
+                        Start Eligibility Check
+
+                    </a>
+
+
+                </div>
+
+
+                <div class="col-lg-4 text-center">
+
+
+                    <i class="bi bi-bank2 hero-icon"></i>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================================
+             QUICK ACTIONS + CURRENT STATUS
+        ========================================== -->
+
+        <div class="row mt-5 g-4">
+
+
+            <!-- =====================================
+                 QUICK ACTIONS
+            ====================================== -->
+
+            <div class="col-lg-6">
+
+
+                <div class="dashboard-card quick-actions-card">
+
+
+                    <h4 class="mb-4">
+
+                        ⚡ Quick Actions
+
+                    </h4>
+
+
+                    <div class="d-flex flex-column gap-3">
+
+
+                        <!-- New Loan -->
+
+                        <a
+                            href="{{ url_for('loan_types') }}"
+                            class="action-card">
+
+                            <i class="bi bi-plus-circle-fill"></i>
+
+                            <span>
+
+                                New Loan Application
+
+                            </span>
+
+                        </a>
+
+
+                        <!-- Loan History -->
+
+                        <a
+                            href="{{ url_for('loan_history') }}"
+                            class="action-card">
+
+                            <i class="bi bi-clock-history"></i>
+
+                            <span>
+
+                                View Loan History
+
+                            </span>
+
+                        </a>
+
+
+                        <!-- Profile -->
+
+                        <a
+                            href="{{ url_for('profile') }}"
+                            class="action-card">
+
+                            <i class="bi bi-person-circle"></i>
+
+                            <span>
+
+                                My Profile
+
+                            </span>
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =====================================
+                 CURRENT STATUS
+            ====================================== -->
+
+            <div class="col-lg-6">
+
+
+                <div class="dashboard-card current-status-card">
+
+
+                    <h4 class="mb-4">
+
+                        📋 Current Status
+
+                    </h4>
+
+
+                    {% if latest_application %}
+
+                        <div class="status-box">
+
+                            <div class="status-title">Latest Loan Application</div>
+
+                            <hr>
+
+                            <ul class="status-list">
+
+                                <li>
+                                    <i class="bi bi-bank"></i>
+                                    <span>Loan Type:</span>
+                                    <span class="status-value">{{ latest_application.loan_type or "Not available" }}</span>
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-clipboard-check"></i>
+                                    <span>Application Status / Eligibility Result:</span>
+                                    <span class="status-value">
+                                        {% set status = latest_application.status or "Pending" %}
+                                        {% if status|lower == "eligible" %}
+                                            <span class="badge bg-success">Eligible</span>
+                                        {% elif status|lower == "not eligible" %}
+                                            <span class="badge bg-danger">Not Eligible</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">{{ status }}</span>
+                                        {% endif %}
+                                    </span>
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-speedometer2"></i>
+                                    <span>Eligibility Score:</span>
+                                    <span class="status-value">{{ latest_application.eligibility_score if latest_application.eligibility_score is not none else "Not available" }}{% if latest_application.eligibility_score is not none %}%{% endif %}</span>
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-shield-check"></i>
+                                    <span>Risk Level:</span>
+                                    <span class="status-value">{{ latest_application.risk_level or "Not available" }}</span>
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-cash-stack"></i>
+                                    <span>Requested Loan Amount:</span>
+                                    <span class="status-value">{% if latest_application.requested_amount is not none %}₹{{ "{:,}".format(latest_application.requested_amount|int) }}{% else %}Not available{% endif %}</span>
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-cash-coin"></i>
+                                    <span>Recommended Loan Amount:</span>
+                                    <span class="status-value">{% if latest_application.recommended_amount is not none %}₹{{ "{:,}".format(latest_application.recommended_amount|int) }}{% else %}Not available{% endif %}</span>
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-calculator"></i>
+                                    <span>Monthly EMI:</span>
+                                    <span class="status-value">{% if latest_application.emi is not none %}₹{{ "{:,.2f}".format(latest_application.emi|float) }}{% else %}Not available{% endif %}</span>
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>Application / Check Date:</span>
+                                    <span class="status-value">{{ latest_application.application_date.strftime('%d %b %Y') if latest_application.application_date else "Not available" }}</span>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="status-box">
+
+                            <div class="status-title">No Loan Eligibility Check Yet</div>
+
+                            <hr>
+
+                            <p class="mb-3">Start a loan eligibility check to see your latest result here.</p>
+
+                            <a href="{{ url_for('loan_types') }}" class="btn btn-primary btn-sm">
+                                <i class="bi bi-plus-circle"></i>
+                                Start Eligibility Check
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================================
+             FINANCIAL TIPS ONLY
+        ========================================== -->
+
+        <div class="row mt-4">
+
+
+            <div class="col-12">
+
+
+                <div class="tips-card">
+
+
+                    <h4 class="mb-4">
+
+                        💡 Financial Tips
+
+                    </h4>
+
+
+                    <ul class="tips-list">
+
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            <span>
+
+                                Maintain a good credit history for better loan opportunities.
+
+                            </span>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            <span>
+
+                                Maintain a stable monthly income.
+
+                            </span>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            <span>
+
+                                Keep your existing EMI commitments manageable compared with your income.
+
+                            </span>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            <span>
+
+                                Avoid submitting unnecessary multiple loan applications at the same time.
+
+                            </span>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            <span>
+
+                                Enter accurate financial information to receive better eligibility predictions.
+
+                            </span>
+
+                        </li>
+
+
+                    </ul>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================================
+             FOOTER
+        ========================================== -->
+
+        <div class="text-center mt-5 mb-3">
+
+
+            <hr>
+
+
+            <p class="text-muted">
+
+
+                © 2026 Personalized Loan Eligibility Checker & Bank Recommendation System
+
+                <br>
+
+                Developed using Flask • MySQL • HTML • CSS • Bootstrap • JavaScript
+
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- Custom JS -->
+
+<script
+    src="{{ url_for('static', filename='js/main.js') }}">
+</script>
+
+
+</body>
+
+</html>

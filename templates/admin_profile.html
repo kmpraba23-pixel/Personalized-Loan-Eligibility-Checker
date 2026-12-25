@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanChecker | Admin Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background: #f4f7fb; font-family: 'Segoe UI', sans-serif; }
+        .sidebar { width: 250px; position: fixed; top: 0; left: 0; bottom: 0; background: linear-gradient(180deg, #061b55 0%, #0b2e6e 100%); color: white; padding: 25px 18px; }
+        .logo { color: white; font-weight: 800; }
+        .sidebar a { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.82); text-decoration: none; padding: 12px 14px; border-radius: 10px; margin-bottom: 8px; }
+        .sidebar a.active, .sidebar a:hover { background: rgba(255,255,255,0.12); color: white; }
+        .main-content { margin-left: 250px; padding: 28px; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; background: white; border-radius: 16px; padding: 22px 24px; box-shadow: 0 6px 22px rgba(15,38,81,0.08); }
+        .dashboard-header h2 { margin: 0; font-weight: 800; color: #12284b; }
+        .profile-card { background: white; border-radius: 18px; padding: 32px; box-shadow: 0 8px 28px rgba(15,38,81,0.08); }
+        .profile-hero { display: flex; align-items: center; gap: 22px; padding-bottom: 28px; border-bottom: 1px solid #e8eef7; }
+        .profile-avatar { width: 92px; height: 92px; flex: 0 0 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1468ff, #0b2e6e); color: white; font-size: 2.8rem; box-shadow: 0 10px 24px rgba(20,104,255,0.22); }
+        .profile-name { color: #12284b; font-weight: 800; margin-bottom: 6px; }
+        .role-badge { display: inline-flex; align-items: center; gap: 6px; background: #edf4ff; color: #1468ff; border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 600; }
+        .active-status { display: inline-flex; align-items: center; gap: 6px; color: #16803c; font-size: .88rem; font-weight: 600; }
+        .active-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px #dcfce7; }
+        .section-title { color: #12284b; font-weight: 800; margin: 28px 0 16px; }
+        .info-item { height: 100%; display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid #e4ebf5; border-radius: 14px; background: #fbfdff; transition: transform .2s, box-shadow .2s, border-color .2s; }
+        .info-item:hover { transform: translateY(-2px); border-color: #b9d0f7; box-shadow: 0 8px 20px rgba(15,38,81,0.08); }
+        .info-icon { width: 40px; height: 40px; flex: 0 0 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #edf4ff; color: #1468ff; font-size: 1.15rem; }
+        .info-label { color: #718096; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+        .info-value { color: #172b4d; font-weight: 600; overflow-wrap: anywhere; }
+        @media (max-width: 992px) { .sidebar { width: 100%; position: relative; } .main-content { margin-left: 0; padding: 20px; } .dashboard-header { gap: 15px; flex-wrap: wrap; } }
+        @media (max-width: 576px) { .profile-card { padding: 22px; } .profile-hero { align-items: flex-start; gap: 15px; } .profile-avatar { width: 72px; height: 72px; flex-basis: 72px; font-size: 2.1rem; } }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="text-center mb-5">
+            <h3 class="logo"><i class="bi bi-bank2"></i> LoanChecker</h3>
+            <small class="text-white-50">Admin Panel</small>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+        <a href="{{ url_for('admin_users') }}"><i class="bi bi-people-fill"></i> Users</a>
+        <a href="{{ url_for('admin_applications') }}"><i class="bi bi-file-earmark-text-fill"></i> Loan Applications</a>
+        <a href="{{ url_for('admin_banks') }}"><i class="bi bi-bank2"></i> Banks</a>
+        <a href="{{ url_for('admin_documents') }}"><i class="bi bi-folder-check"></i> Documents</a>
+        <a href="{{ url_for('admin_analytics') }}"><i class="bi bi-bar-chart-fill"></i> Analytics</a>
+        <a href="{{ url_for('admin_profile') }}" class="active"><i class="bi bi-person-circle"></i> Admin Profile</a>
+        <a href="{{ url_for('admin_settings') }}"><i class="bi bi-gear-fill"></i> Admin Settings</a>
+        <a href="{{ url_for('admin_logout') }}" class="mt-4"><i class="bi bi-box-arrow-left"></i> Logout</a>
+    </div>
+
+    <div class="main-content">
+        <div class="dashboard-header">
+            <div>
+                <h2>Admin Profile</h2>
+                <p class="mb-0 text-muted">Manage your administrator account information</p>
+            </div>
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-hero">
+                <div class="profile-avatar" aria-hidden="true">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                    <h3 class="profile-name">{{ admin_name }}</h3>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <span class="role-badge"><i class="bi bi-shield-check"></i> System Administrator</span>
+                        <span class="active-status"><span class="active-dot"></span> Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="section-title"><i class="bi bi-person-vcard me-2"></i>Account Information</h4>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="bi bi-person"></i></div>
+                        <div><div class="info-label">Full Name</div><div class="info-value">{{ admin_name }}</div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="bi bi-envelope"></i></div>
+                        <div><div class="info-label">Email Address</div><div class="info-value">{{ admin_email }}</div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="bi bi-shield-lock"></i></div>
+                        <div><div class="info-label">Account Role</div><div class="info-value">System Administrator</div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="bi bi-check-circle"></i></div>
+                        <div><div class="info-label">Account Status</div><div class="info-value text-success">Active</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

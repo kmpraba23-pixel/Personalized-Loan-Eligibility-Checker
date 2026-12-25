@@ -1,0 +1,76 @@
+Document_ID,Loan_Type,Document_Name,Document_Category,Mandatory,Applicable_For,Description,Format_Accepted
+DOC001,Personal,Aadhaar Card,Identity,Yes,All,Government-issued identity proof.,PDF/JPG
+DOC002,Personal,PAN Card,Identity,Yes,All,Permanent Account Number card for tax identification.,PDF/JPG
+DOC003,Personal,Passport Size Photograph,Identity,Yes,All,Recent passport-size photograph of the applicant.,JPG/PNG
+DOC004,Personal,Address Proof,Address,Yes,All,Proof of current residential address.,PDF/JPG
+DOC005,Personal,Bank Statement (Last 6 Months),Financial,Yes,All,Recent bank statement showing transaction history.,PDF
+DOC006,Personal,Mobile Number Verification,Identity,Yes,All,Verification of applicant's registered mobile number.,PDF/JPG/PNG
+DOC007,Personal,Email Verification,Identity,No,All,Verification of applicant's registered email address.,PDF/JPG/PNG
+DOC008,Personal,Salary Slip (Last 3 Months),Income,Yes,Salaried,Proof of monthly income for salaried applicants.,PDF
+DOC009,Personal,Form 16,Income,No,Salaried,Annual salary and tax deduction certificate.,PDF
+DOC010,Personal,Employment ID,Identity,No,Salaried,Proof of current employment.,PDF/JPG
+DOC011,Personal,Income Tax Return,Income,Yes,Self Employed,Proof of declared annual income.,PDF
+DOC012,Personal,Employer Certificate,Income,No,Salaried,Certificate confirming employment details.,PDF
+DOC013,Personal,Existing Loan Statement (if any),Financial,No,All,Statement of any ongoing loan obligations.,PDF
+DOC014,Personal,Co-applicant ID Proof (if any),Identity,No,All,"Identity proof of the co-applicant, if included.",PDF/JPG
+DOC015,Personal,Employer ID Card,Identity,No,Salaried,Identity card issued by the current employer.,PDF/JPG
+DOC016,Home,Aadhaar Card,Identity,Yes,All,Government-issued identity proof.,PDF/JPG
+DOC017,Home,PAN Card,Identity,Yes,All,Permanent Account Number card for tax identification.,PDF/JPG
+DOC018,Home,Passport Size Photograph,Identity,Yes,All,Recent passport-size photograph of the applicant.,JPG/PNG
+DOC019,Home,Address Proof,Address,Yes,All,Proof of current residential address.,PDF/JPG
+DOC020,Home,Bank Statement (Last 6 Months),Financial,Yes,All,Recent bank statement showing transaction history.,PDF
+DOC021,Home,Mobile Number Verification,Identity,Yes,All,Verification of applicant's registered mobile number.,PDF/JPG/PNG
+DOC022,Home,Email Verification,Identity,No,All,Verification of applicant's registered email address.,PDF/JPG/PNG
+DOC023,Home,Property Sale Agreement,Property,Yes,All,Legal agreement of the property purchase.,PDF
+DOC024,Home,Property Tax Receipt,Property,Yes,All,Proof of paid property tax.,PDF
+DOC025,Home,Encumbrance Certificate,Property,Yes,All,Certificate confirming property is free of legal dues.,PDF
+DOC026,Home,Building Plan Approval,Property,No,All,Municipal approval of the building construction plan.,PDF
+DOC027,Home,Property Valuation Report,Property,Yes,All,Report estimating the current market value of the property.,PDF
+DOC028,Home,Occupancy Certificate,Property,No,All,Certificate confirming the property is fit for occupancy.,PDF
+DOC029,Home,Legal Opinion Report,Property,No,All,Lawyer's opinion on the property's legal title.,PDF
+DOC030,Home,No Objection Certificate (NOC),Property,No,All,NOC from the relevant housing society or authority.,PDF
+DOC031,Vehicle,Aadhaar Card,Identity,Yes,All,Government-issued identity proof.,PDF/JPG
+DOC032,Vehicle,PAN Card,Identity,Yes,All,Permanent Account Number card for tax identification.,PDF/JPG
+DOC033,Vehicle,Passport Size Photograph,Identity,Yes,All,Recent passport-size photograph of the applicant.,JPG/PNG
+DOC034,Vehicle,Address Proof,Address,Yes,All,Proof of current residential address.,PDF/JPG
+DOC035,Vehicle,Bank Statement (Last 6 Months),Financial,Yes,All,Recent bank statement showing transaction history.,PDF
+DOC036,Vehicle,Mobile Number Verification,Identity,Yes,All,Verification of applicant's registered mobile number.,PDF/JPG/PNG
+DOC037,Vehicle,Email Verification,Identity,No,All,Verification of applicant's registered email address.,PDF/JPG/PNG
+DOC038,Vehicle,Vehicle Quotation,Vehicle,Yes,All,Price quotation for the vehicle from the dealer.,PDF
+DOC039,Vehicle,Driving License,Identity,Yes,All,Valid driving license of the applicant.,PDF/JPG
+DOC040,Vehicle,Dealer Invoice,Vehicle,Yes,All,Invoice issued by the vehicle dealer.,PDF
+DOC041,Vehicle,Vehicle Insurance (if applicable),Vehicle,No,All,Insurance policy copy for the vehicle.,PDF
+DOC042,Vehicle,Road Tax Receipt,Vehicle,No,All,Proof of paid road tax for the vehicle.,PDF
+DOC043,Vehicle,Pollution Under Control Certificate,Vehicle,No,All,Certificate confirming vehicle emission compliance.,PDF/JPG
+DOC044,Vehicle,RC Book Copy (for used vehicle),Vehicle,No,All,Registration certificate copy for a used vehicle.,PDF/JPG
+DOC045,Vehicle,Co-applicant ID Proof (if any),Identity,No,All,"Identity proof of the co-applicant, if included.",PDF/JPG
+DOC046,Education,Aadhaar Card,Identity,Yes,All,Government-issued identity proof.,PDF/JPG
+DOC047,Education,PAN Card,Identity,Yes,All,Permanent Account Number card for tax identification.,PDF/JPG
+DOC048,Education,Passport Size Photograph,Identity,Yes,All,Recent passport-size photograph of the applicant.,JPG/PNG
+DOC049,Education,Address Proof,Address,Yes,All,Proof of current residential address.,PDF/JPG
+DOC050,Education,Bank Statement (Last 6 Months),Financial,Yes,All,Recent bank statement showing transaction history.,PDF
+DOC051,Education,Mobile Number Verification,Identity,Yes,All,Verification of applicant's registered mobile number.,PDF/JPG/PNG
+DOC052,Education,Email Verification,Identity,No,All,Verification of applicant's registered email address.,PDF/JPG/PNG
+DOC053,Education,Admission Letter,Education,Yes,Student,Official admission confirmation from the institution.,PDF
+DOC054,Education,College ID,Education,No,Student,Identity card issued by the college or university.,PDF/JPG
+DOC055,Education,Fee Structure,Education,Yes,Student,Official document listing course fee details.,PDF
+DOC056,Education,Academic Mark Sheets,Education,Yes,Student,Mark sheets of previous academic qualifications.,PDF
+DOC057,Education,Scholarship Letter (if any),Education,No,Student,"Proof of scholarship award, if applicable.",PDF
+DOC058,Education,Parent Income Certificate,Income,Yes,All,Proof of parent or guardian's income.,PDF
+DOC059,Education,Parent Salary Slip,Income,No,Salaried,"Salary slip of the parent or guardian, if salaried.",PDF
+DOC060,Education,Passport (for foreign studies),Identity,No,Student,Valid passport for students pursuing studies abroad.,PDF/JPG
+DOC061,Agriculture,Aadhaar Card,Identity,Yes,All,Government-issued identity proof.,PDF/JPG
+DOC062,Agriculture,PAN Card,Identity,Yes,All,Permanent Account Number card for tax identification.,PDF/JPG
+DOC063,Agriculture,Passport Size Photograph,Identity,Yes,All,Recent passport-size photograph of the applicant.,JPG/PNG
+DOC064,Agriculture,Address Proof,Address,Yes,All,Proof of current residential address.,PDF/JPG
+DOC065,Agriculture,Bank Statement (Last 6 Months),Financial,Yes,All,Recent bank statement showing transaction history.,PDF
+DOC066,Agriculture,Mobile Number Verification,Identity,Yes,All,Verification of applicant's registered mobile number.,PDF/JPG/PNG
+DOC067,Agriculture,Email Verification,Identity,No,All,Verification of applicant's registered email address.,PDF/JPG/PNG
+DOC068,Agriculture,Land Ownership Certificate,Agriculture,Yes,Farmer,Legal ownership proof of agricultural land.,PDF
+DOC069,Agriculture,Patta / Chitta,Agriculture,Yes,Farmer,Land revenue record confirming ownership and land type.,PDF
+DOC070,Agriculture,Crop Details,Agriculture,Yes,Farmer,Details of crops currently cultivated on the land.,PDF
+DOC071,Agriculture,Farmer ID Card,Identity,No,Farmer,Identity card issued to registered farmers.,PDF/JPG
+DOC072,Agriculture,Water Source Certificate,Agriculture,No,Farmer,Certificate confirming the irrigation water source.,PDF
+DOC073,Agriculture,Farm Income Certificate,Income,Yes,Farmer,Proof of income generated from farming activity.,PDF
+DOC074,Agriculture,Soil Test Report,Agriculture,No,Farmer,Report on soil quality and fertility of the land.,PDF
+DOC075,Agriculture,Bank Loan NOC (if any prior loan),Financial,No,Farmer,No-objection certificate for any prior agricultural loan.,PDF
